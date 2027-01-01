@@ -1,0 +1,49 @@
+name: Mobile builds
+on:
+  push: { paths: ["apps/mobile/**", "packages/**", ".github/workflows/mobile.yml"] }
+  pull_request: { paths: ["apps/mobile/**", ".github/workflows/mobile.yml"] }
+  workflow_dispatch:
+permissions: { contents: read }
+env:
+  EXPO_PUBLIC_API_URL: "${{ vars.PUBLIC_API_URL || 'http://localhost:3000/api' }}"
+  CI: "1"
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: pnpm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - run: pnpm install --frozen-lockfile --filter "@search-it/mobile..." --filter search-it
+      - run: pnpm --filter "@search-it/contracts" --filter "@search-it/shared" --filter "@search-it/ui" build
+      - run: pnpm --filter @search-it/mobile typecheck
+      - run: pnpm exec expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      # Signed with Expo's public debug key: good for testing, not for a store release.
+      - run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+        working-directory: apps/mobile/android
+      - uses: actions/upload-artifact@v4
+        with: { name: search-it-android-test-apk, path: "apps/mobile/android/app/build/outputs/apk/release/*.apk", if-no-files-found: error }
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile --filter "@search-it/mobile..." --filter search-it
+      - run: pnpm --filter "@search-it/contracts" --filter "@search-it/shared" --filter "@search-it/ui" build
+      - run: pnpm exec expo prebuild --platform ios
+        working-directory: apps/mobile
+      # Simulator build: an installable iPhone build needs an Apple Developer certificate.
+      - name: Build for the simulator
+        working-directory: apps/mobile/ios
+        run: |
+          ws=$(ls -d *.xcworkspace); xcodebuild -workspace "$ws" -scheme "${ws%.xcworkspace}" -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -40; test "${PIPESTATUS[0]}" -eq 0
+      - uses: actions/upload-artifact@v4
+        with: { name: search-it-ios-simulator, path: "apps/mobile/ios/build/Build/Products/Release-iphonesimulator/*.app", if-no-files-found: error }

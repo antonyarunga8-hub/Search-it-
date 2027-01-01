@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/.next
+**/target
+**/.expo
+.git
+.local
+.local-test-media
+.env
+.env.*
+!.env.example
+docs
+apps/mobile
+apps/desktop
+test-results
