@@ -22,7 +22,7 @@ jobs:
       - run: pnpm install --frozen-lockfile --filter "@search-it/desktop..." --filter "@search-it/web..." --filter search-it
       - run: pnpm --filter "@search-it/contracts" --filter "@search-it/shared" --filter "@search-it/ui" build
       - run: pnpm --filter @search-it/desktop tauri build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: search-it-${{ runner.os }}-unsigned
           if-no-files-found: error

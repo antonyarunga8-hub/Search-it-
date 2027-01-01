@@ -35,7 +35,7 @@ jobs:
       - run: pnpm --filter @search-it/tests exec playwright install --with-deps chromium
       - name: Browser tests
         run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-report, path: tests/test-results }
       - name: Worker runs its jobs on Redis
