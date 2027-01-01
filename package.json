@@ -1,0 +1,32 @@
+{
+  "name": "search-it",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.34.10",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build:libs": "pnpm --filter \"./packages/**\" --filter \"./services/**\" run build",
+    "build": "pnpm build:libs && pnpm --filter @search-it/api run build && pnpm --filter @search-it/web run build",
+    "db:local": "node infrastructure/local-postgres.mjs",
+    "db:migrate": "pnpm --filter @search-it/database run migrate:deploy",
+    "db:seed": "pnpm --filter @search-it/database run seed",
+    "dev:api": "node --env-file-if-exists=.env apps/api/dist/main.js",
+    "dev:worker": "node --env-file-if-exists=.env services/workers/dist/main.js",
+    "dev:web": "pnpm --filter @search-it/web run dev",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "lint": "eslint .",
+    "test": "pnpm --filter @search-it/tests run test",
+    "test:e2e": "pnpm --filter @search-it/tests run test:e2e",
+    "secrets:scan": "node infrastructure/secret-scan.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^24.0.0",
+    "embedded-postgres": "18.7.0-beta.19",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}
