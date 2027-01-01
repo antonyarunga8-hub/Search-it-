@@ -87,7 +87,7 @@ export class AppGuard implements CanActivate {
   private async apiKey(token: string, allowed: boolean): Promise<Auth | null> {
     if (!allowed) throw new AppError(403, 'API_KEY_NOT_ALLOWED', 'API keys cannot be used for this address.');
     const k = await this.core.db.apiKey.findUnique({ where: { keyHash: sha256(token) }, include: { user: true } });
-    if (!k || k.revokedAt || k.user.disabledAt || (await planOf(this.core, k.userId)) !== 'BUSINESS') return null;
+    if (!k || k.revokedAt || k.user.disabledAt || (await planOf(this.core, k.userId)) !== 'BUSINESS') throw new AppError(401, 'API_KEY_INVALID', 'This API key is wrong, revoked, or belongs to an account without the Business plan.');
     await this.core.db.apiKey.update({ where: { id: k.id }, data: { lastUsedAt: new Date() } });
     return { user: k.user, session: null, permissions: [], viaApiKey: true };
   }

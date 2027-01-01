@@ -39,6 +39,7 @@ Limits answer with `429` or `402` and a `code`.
 |---|---|
 | `SIGN_IN_FOR_MORE` | The hourly limit without an account is used |
 | `PLAN_LIMIT` | The plan's limit is used |
+| `API_KEY_INVALID` | The key is wrong or revoked, or the account has no Business plan |
 | `MFA_REQUIRED` | Staff routes need two-step verification |
 | `CONFIRMATION_REQUIRED` | Send a fresh code to `POST /auth/elevate`, then repeat the request |
 | `AI_NOT_CONFIGURED`, `EMAIL_NOT_CONFIGURED`, `PROVIDER_NOT_CONFIGURED` | The owner has not connected that service |
