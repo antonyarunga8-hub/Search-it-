@@ -29,7 +29,7 @@ Version 0.1.0. What needs you before a public launch:
 | Domain checks | Work now, with no keys needed for DNS, RDAP, TLS, page, Cloudflare and Quad9 checks |
 | AI (Claude) | Built. Needs `ANTHROPIC_API_KEY`. Rule-based answers are used until then |
 | Email | Built. Needs an SMTP service |
-| Card, Apple Pay, M-Pesa, PayPal, bank transfer | Built and tested with recorded answers. Each needs your merchant account and a full sandbox test |
+| Card, Apple Pay, M-Pesa, PayPal, bank transfer | Built, and tested only with stand-in provider replies. Each needs your merchant account and a full sandbox test |
 | Payoneer | Not available: its checkout is open only to approved merchants |
 | Social posting | Not built. Staff publish by hand and record the address |
 | Paid plans | No price is set until you choose one |
