@@ -26,3 +26,4 @@ playwright-report/
 *.keystore
 .DS_Store
 .claude/settings.local.json
+.local-test-media/
