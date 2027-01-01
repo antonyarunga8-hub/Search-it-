@@ -1,0 +1,11 @@
+{
+  "name": "@search-it/domain-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": { "@search-it/contracts": "workspace:*", "@search-it/shared": "workspace:*", "ipaddr.js": "^2.2.0", "tldts": "^7.6.10", "node-html-parser": "^7.0.1" }
+}
