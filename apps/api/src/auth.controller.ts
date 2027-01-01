@@ -63,6 +63,8 @@ export class AuthController {
   @Post('logout') @Does('Sign out of this session')
   async logout(@Me() me: Auth, @Res({ passthrough: true }) res: Response) { if (me.session) await this.core.db.session.deleteMany({ where: { id: me.session.id } }); res.clearCookie(COOKIE, { path: '/' }); return { ok: true }; }
 
+  @Get('status') @Public() @Does('Whether this browser is signed in')
+  status(@Me() me?: Auth) { return { signedIn: !!me }; }
   @Get('me') @Does('The signed-in account, its plan and permissions')
   async me(@Me() me: Auth) {
     const plan = await planOf(this.core, me.user.id), { id, email, name, roles, emailVerifiedAt, mfaEnabledAt, marketingConsent, emailAlerts, createdAt } = me.user;

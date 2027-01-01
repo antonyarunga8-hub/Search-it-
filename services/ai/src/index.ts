@@ -73,11 +73,11 @@ export type ParsedQuery = z.infer<typeof QuerySchema>;
 export const parseQuery = (p: AiProvider, q: string) => p.complete({ schema: QuerySchema, effort: 'low', maxTokens: 4000, system: RULES, input: wrap({ query: q }, 'Turn this search request into filters over domains Search-it has already checked. Put only distinctive name or topic words in text (empty if none). suffix has no leading dot. Set listedOnly when the person asks for verified or directory-listed sites. interpretation is one short sentence describing the filters.') });
 export function ruleBasedQuery(q: string): ParsedQuery {
   const s = q.toLowerCase();
-  const risk = /high.?risk|dangerous|phish|scam|malicious/.test(s) ? 'HIGH_RISK' : /caution|warning|suspicious/.test(s) ? 'CAUTION' : /no warning|clean/.test(s) ? 'NO_WARNINGS_FOUND' : null;
+  const risk = /no warning|\bclean\b/.test(s) ? 'NO_WARNINGS_FOUND' : /high.?risk|risky|dangerous|unsafe|phish|scam|malicious/.test(s) ? 'HIGH_RISK' : /caution|warning|suspicious/.test(s) ? 'CAUTION' : null;
   const suffix = /(?:^|\s)\.([a-z]{2,}(?:\.[a-z]{2,})?)\b/.exec(s)?.[1] ?? null;
   const days = /(?:last|past|within)\s+(\d+)\s*(day|week|month|year)/.exec(s);
   const within = days ? Number(days[1]) * { day: 1, week: 7, month: 30, year: 365 }[days[2] as 'day']! : /\bnew(ly)?\b|recent/.test(s) ? 90 : null;
-  const stop = /\b(show|find|me|all|the|a|an|sites?|websites?|domains?|that|are|is|with|in|of|for|registered|last|past|within|\d+|days?|weeks?|months?|years?|new|newly|recent|recently|high.?risk|dangerous|phishing|scams?|malicious|caution|warnings?|no|clean|suspicious|verified|listed|directory|ending|and|or|risk)\b/g;
+  const stop = /\b(show|find|me|all|the|a|an|sites?|websites?|domains?|that|are|is|with|in|of|for|registered|last|past|within|\d+|days?|weeks?|months?|years?|new|newly|recent|recently|high.?risk|risky|unsafe|dangerous|phishing|scams?|malicious|caution|warnings?|no|clean|suspicious|verified|listed|directory|ending|and|or|risk)\b/g;
   const text = s.replace(/(?:^|\s)\.[a-z.]+/g, ' ').replace(stop, ' ').replace(/[^\p{L}\p{N}.\s-]/gu, ' ').replace(/\s+/g, ' ').trim();
   return { text, risk, suffix, registeredWithinDays: within, listedOnly: /verified|directory|listed/.test(s), interpretation: 'Matched by keywords.' };
 }

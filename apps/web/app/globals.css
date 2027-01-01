@@ -6,6 +6,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.015em; text-wrap: 
 h1 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem); } h2 { font-size: 1.375rem; } h3 { font-size: 1.0625rem; letter-spacing: 0; }
 p { margin: 0; max-width: 68ch; } a { color: var(--brand); text-underline-offset: 3px; } ul, ol { margin: 0; padding-left: 1.25rem; }
 code, .mono { font-family: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace; font-size: .95em; overflow-wrap: anywhere; }
+h1.mono { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); line-height: 1.2; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 [hidden] { display: none !important; }
@@ -24,6 +25,7 @@ main.page { padding-block: 32px 72px; min-height: 70vh; }
 .btn.danger { color: var(--bad); border-color: var(--bad); } .btn.quiet { border-color: transparent; background: none; color: var(--brand); padding-inline: 8px; } .btn.sm { min-height: 36px; padding: 4px 12px; font-size: .9375rem; } .btn:disabled { opacity: .6; cursor: progress; }
 .field { display: grid; gap: 6px; } .field > label, .field > .label { font-weight: 600; font-size: .9375rem; } .field .hint { color: var(--muted); font-size: .875rem; }
 input:not([type=checkbox], [type=radio], [type=file]), select, textarea { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--muted); border-radius: 8px; background: var(--surface); } textarea { min-height: 110px; resize: vertical; }
+::placeholder { color: var(--muted); opacity: 1; }
 .check { display: flex; gap: 10px; align-items: flex-start; } .check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--brand); flex: none; }
 
 /* Address reader: the signature element. The part that decides who you reach stays dark; the rest recedes. */
@@ -46,7 +48,8 @@ input:not([type=checkbox], [type=radio], [type=file]), select, textarea { width:
 /* Evidence ledger */
 .ledger { display: grid; } .ledger details { border-top: 1px solid var(--line); } .ledger details:first-child { border-top: 0; } .ledger summary { display: grid; grid-template-columns: 132px minmax(0, 1fr) 20px; gap: 14px; padding: 14px 20px; cursor: pointer; list-style: none; align-items: start; } .ledger summary::-webkit-details-marker { display: none; } .ledger summary:hover { background: var(--sunken); } .ledger summary svg.chev { margin-top: 4px; transition: transform .15s; } .ledger details[open] svg.chev { transform: rotate(180deg); } .ledger .body { padding: 0 20px 18px 166px; display: grid; gap: 8px; font-size: .9375rem; }
 .ledger dl, .facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; margin: 0; font-size: .9375rem; } .ledger dt, .facts dt { color: var(--muted); } .ledger dd, .facts dd { margin: 0; overflow-wrap: anywhere; }
-.verdict { border-radius: 14px; padding: 24px; display: grid; gap: 12px; background: var(--unknown-bg); color: var(--ink); border-left: 10px solid var(--unknown); } .verdict.good { background: var(--good-bg); border-color: var(--good); } .verdict.warn { background: var(--warn-bg); border-color: var(--warn); } .verdict.bad { background: var(--bad-bg); border-color: var(--bad); }
+.verdict { border-radius: 14px; padding: 24px; display: grid; gap: 12px; background: var(--unknown-bg); color: var(--ink); } .verdict .tag { padding-left: 0; }
+.verdict.good { background: var(--good-bg); } .verdict.warn { background: var(--warn-bg); } .verdict.bad { background: var(--bad-bg); }
 
 /* Site frame */
 .top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; } .top .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; } .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; font-size: 1.1875rem; color: var(--ink); text-decoration: none; } .top nav { display: flex; gap: 4px; flex: 1; } .top nav a, .menu a { color: var(--ink); text-decoration: none; padding: 10px 12px; border-radius: 8px; } .top nav a:hover, .menu a:hover { background: var(--sunken); } .top a[aria-current], .menu a[aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--accent); border-radius: 0; }

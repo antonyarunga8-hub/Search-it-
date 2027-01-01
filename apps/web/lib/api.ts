@@ -1,8 +1,9 @@
 'use client';
+import { api, apiBase, openExternal } from './client';
 import { useCallback, useEffect, useState } from 'react';
-import { ApiClientError, createClient, type Entitlements, type Permission, type PlanId, type Role } from '@search-it/contracts';
+import type { ApiClientError, Entitlements, Permission, PlanId, Role } from '@search-it/contracts';
 
-export const api = createClient({ baseUrl: '/api' });
+export { api, apiBase, openExternal };
 export interface Me { id: string; email: string; name: string; roles: Role[]; emailVerified: boolean; emailDelivery: boolean; mfaEnabled: boolean; mfaSession: boolean; marketingConsent: boolean; emailAlerts: boolean; createdAt: string; permissions: Permission[]; plan: PlanId; entitlements: Entitlements; unread: number }
 export function useApi<T>(path: string | null) {
   const [data, setData] = useState<T | null>(null), [error, setError] = useState<ApiClientError | null>(null), [loading, setLoading] = useState(!!path);
