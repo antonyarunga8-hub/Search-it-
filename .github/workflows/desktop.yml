@@ -13,16 +13,16 @@ jobs:
       # Set the repository variable PUBLIC_API_URL to your deployment, for example https://search.example.com/api
       VITE_API_URL: "${{ vars.PUBLIC_API_URL || 'http://localhost:3000/api' }}"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev libdbus-1-dev patchelf
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile --filter "@search-it/desktop..." --filter "@search-it/web..." --filter search-it
       - run: pnpm --filter "@search-it/contracts" --filter "@search-it/shared" --filter "@search-it/ui" build
       - run: pnpm --filter @search-it/desktop tauri build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: search-it-${{ runner.os }}-unsigned
           if-no-files-found: error

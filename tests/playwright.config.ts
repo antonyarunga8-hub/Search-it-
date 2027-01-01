@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 /** Runs against the production web build and the real API, with a disposable database and fixture checks. */
 export default defineConfig({
-  testDir: './e2e', outputDir: './test-results', workers: 1, timeout: 90_000, expect: { timeout: 15_000 }, retries: 0, reporter: [['list']],
+  testDir: './e2e', outputDir: './test-results', workers: 1, timeout: 90_000, expect: { timeout: 15_000 }, retries: 0, reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   use: { baseURL: 'http://localhost:3000', trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: [

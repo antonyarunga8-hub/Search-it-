@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { RISK_LABELS, RISK_LEVELS } from '@search-it/contracts';
 import { tryNormalize } from '@search-it/shared';
-import { Action, Empty, Loaded, Note, Pager, Problem, Risk, Tag } from '@/components/ui';
+import { Action, Empty, Loaded, Note, Pager, Risk, Tag } from '@/components/ui';
 import { api, useApi, when } from '@/lib/api';
 interface Item { name: string; title: string | null; description: string | null; risk: string; registrar: string | null; registeredAt: string | null; country: string | null; lastCheckedAt: string; listed: boolean; organization: string | null }
 interface Found { total: number; page: number; pageSize: number; items: Item[] }

@@ -5,6 +5,20 @@ on:
 permissions: { contents: read }
 concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
 jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm secrets:scan
+      - run: pnpm build:libs
+      - run: pnpm lint
+      - if: "!cancelled()"
+        run: pnpm typecheck
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -20,22 +34,19 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://searchit:ci-only@localhost:5432/searchit_test
     steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm secrets:scan
       - run: pnpm build
-      - run: pnpm lint
-      - run: pnpm typecheck
       - run: pnpm test
       - name: Known vulnerabilities (high and critical)
         run: pnpm audit --prod --audit-level high
       - run: pnpm --filter @search-it/tests exec playwright install --with-deps chromium
       - name: Browser tests
         run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-report, path: tests/test-results }
       - name: Worker runs its jobs on Redis
@@ -48,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Start the production stack
         run: |
           key() { openssl rand -base64 32; }

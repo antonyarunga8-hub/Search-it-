@@ -1,7 +1,7 @@
 'use client';
 import { ChevronDown, Printer, RefreshCw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ApiClientError, RISK_LABELS, type Dimension, type EvidenceCheck, type VerificationReport } from '@search-it/contracts';
+import { ApiClientError, type Dimension, type EvidenceCheck, type VerificationReport } from '@search-it/contracts';
 import { riskTone } from '@search-it/ui';
 import { api, label, useApi, when } from '@/lib/api';
 import { Action, Form, Modal, Note, Problem, Risk, Status, Tag } from './ui';
