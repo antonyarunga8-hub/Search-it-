@@ -1,0 +1,6 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { Empty, Head, Loaded, Pager, Risk, Table } from '@/components/ui';
+import { label, useApi, when } from '@/lib/api';
+export default function Page() { const [page, setPage] = useState(1), q = useApi<{ total: number; items: { id: string; risk: string; trigger: string; completedAt: string; domain: { name: string; title: string | null } }[] }>(`/my/checks?page=${page}`); return <><Head title="My checks" intro="Every domain you have checked. Only you can see this list." help="read-a-report" /><Loaded q={q}>{(d) => <div className="stack"><Table caption="My checks" rows={d.items} empty={<Empty title="No checks yet"><Link className="btn primary" href="/app">Check an address</Link></Empty>} cols={[{ head: 'Domain', cell: (r) => <><Link className="mono" href={`/report/${r.domain.name}`}>{r.domain.name}</Link>{r.domain.title && <div className="small muted">{r.domain.title}</div>}</> }, { head: 'Result at that time', cell: (r) => <Risk level={r.risk} /> }, { head: 'Started from', cell: (r) => (r.trigger === 'API' ? 'API' : label(r.trigger)) }, { head: 'Checked', cell: (r) => when(r.completedAt) }]} /><Pager page={page} size={25} total={d.total} go={setPage} /></div>}</Loaded></>; }

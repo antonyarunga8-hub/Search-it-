@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import { HELP_ARTICLES } from '@search-it/shared';
+export const metadata = { title: 'Help' };
+export default function Page() { const topics = [...new Set(HELP_ARTICLES.map((a) => a.topic))]; return <div className="narrow stack loose" style={{ paddingBlock: '36px 72px' }}><div className="stack"><h1>Help</h1><nav aria-label="Help topics"><ul>{HELP_ARTICLES.map((a) => <li key={a.id}><a href={`#${a.id}`}>{a.title}</a></li>)}</ul></nav></div>{topics.map((t) => <section key={t} className="stack loose"><h2 style={{ borderBottom: '3px solid var(--accent)', paddingBottom: 8 }}>{t}</h2>{HELP_ARTICLES.filter((a) => a.topic === t).map((a) => <article key={a.id} id={a.id} className="stack tight"><h3>{a.title}</h3><p>{a.body}</p></article>)}</section>)}<p>Still stuck? <Link href="/assistant">Ask the assistant</Link> or <Link href="/contact">send us a message</Link>.</p></div>; }

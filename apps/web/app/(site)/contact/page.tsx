@@ -1,0 +1,4 @@
+'use client';
+import { Form } from '@/components/ui';
+import { api } from '@/lib/api';
+export default function Page() { return <div className="narrow stack loose" style={{ paddingBlock: '36px 72px' }}><div className="stack tight"><h1>Contact us</h1><p className="muted">Ask a question or tell us about a problem with a result. If you have an account, a support ticket lets you follow the replies.</p></div><Form submit="Send message" done="Your message has arrived. We will reply by email." action={(v) => api('/contact', { body: v })} fields={[{ name: 'name', label: 'Name', required: true, autoComplete: 'name' }, { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' }, { name: 'company', label: 'Company', autoComplete: 'organization' }, { name: 'message', label: 'Message', type: 'textarea', required: true }, { name: 'consent', label: 'You may store these details to answer me.', type: 'checkbox', required: true }]} /></div>; }

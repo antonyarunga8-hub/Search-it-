@@ -1,0 +1,11 @@
+'use client';
+import Link from 'next/link';
+import { RISK_LABELS, type RiskLevel } from '@search-it/contracts';
+import { Bars, Daily, Head, Loaded } from '@/components/ui';
+import { useApi } from '@/lib/api';
+interface O { users: number; newUsers: number; domains: number; checksThisWeek: number; activeMonitors: number; openTickets: number; openIncidents: number; seriousEvents: number; pendingListings: number; openReports: number; risk: { risk: string; _count: number }[]; dailyChecks: { day: string; n: number }[] }
+export default function Page() {
+  const q = useApi<O>('/admin/overview');
+  return <><Head title="Overview" intro="Counted from live records each time this page opens." /><Loaded q={q}>{(o) => { const todo: [number, string, string][] = [[o.openIncidents, 'open incidents', '/admin/security'], [o.seriousEvents, 'serious security events this week', '/admin/security'], [o.openReports, 'abuse reports to review', '/admin/reviews'], [o.pendingListings, 'directory requests to review', '/admin/reviews'], [o.openTickets, 'open support tickets', '/admin/crm']]; const open = todo.filter((t) => t[0]); return <div className="stack loose"><section className="stack"><h2>Waiting for someone</h2>{open.length ? <ul className="stack tight" style={{ listStyle: 'none', padding: 0 }}>{open.map(([n, t, h]) => <li key={t}><Link className="sheet row" href={h} style={{ textDecoration: 'none', color: 'inherit' }}><strong style={{ fontSize: '1.375rem', minWidth: 48 }}>{n}</strong>{t}</Link></li>)}</ul> : <p className="muted">Nothing is waiting. New tickets, reports, requests and incidents appear here.</p>}</section>
+    <dl className="figures" style={{ margin: 0 }}><div><dt>Accounts</dt><dd>{o.users}</dd><span className="small muted">{o.newUsers} new this week</span></div><div><dt>Domains checked</dt><dd>{o.domains}</dd></div><div><dt>Checks this week</dt><dd>{o.checksThisWeek}</dd></div><div><dt>Active monitors</dt><dd>{o.activeMonitors}</dd></div></dl><div className="cols" style={{ gap: 40 }}><Daily title="Checks each day" unit="checks" days={30} rows={o.dailyChecks} /><Bars title="Latest result by domain" rows={o.risk.map((r) => ({ name: RISK_LABELS[r.risk as RiskLevel] ?? r.risk, n: r._count })).sort((a, b) => b.n - a.n)} /></div></div>; }}</Loaded></>;
+}

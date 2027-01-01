@@ -1,0 +1,15 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import type { ApiClientError } from '@search-it/contracts';
+import { api } from '@/lib/api';
+import { Note, Problem } from './ui';
+interface Answer { mode: 'AI' | 'HELP_SEARCH'; reason?: string; model?: string; answer?: string; suggestSupport?: boolean; articles: { id: string; title: string; summary: string }[] }
+const STARTERS = ['What does “Take care” mean?', 'I typed my password into a bad site. What now?', 'How do I spot a fake web address?'];
+export function Assistant() {
+  const [log, setLog] = useState<{ q: string; a?: Answer; e?: ApiClientError }[]>([]), [busy, setBusy] = useState(false), [q, setQ] = useState(''), [domain, setDomain] = useState('');
+  async function ask(text: string) { if (busy || text.trim().length < 2) return; setBusy(true); setQ(''); setLog((l) => [...l, { q: text }]); let out: { a?: Answer; e?: ApiClientError }; try { out = { a: await api<Answer>('/ai/ask', { body: { question: text, ...(domain.trim() ? { domain: domain.trim() } : {}) } }) }; } catch (e) { out = { e: e as ApiClientError }; } setLog((l) => l.map((x, i) => (i === l.length - 1 ? { ...x, ...out } : x))); setBusy(false); }
+  return <div className="stack loose"><div className="stack" aria-live="polite">{log.map((m, i) => <section key={i} className="stack tight"><p><strong>{m.q}</strong></p>{!m.a && !m.e && <p className="muted">Looking for an answer…</p>}{m.e && <Problem error={m.e} />}{m.a && <div className="sheet stack">{m.a.mode === 'AI' ? <><p style={{ whiteSpace: 'pre-wrap' }}>{m.a.answer}</p><p className="small muted">Written by AI ({m.a.model}) from our help pages{domain ? ' and the latest report' : ''}. Check important facts yourself.</p></> : <Note>{m.a.reason === 'SIGNED_OUT' ? 'AI answers need an account. These help pages match your question.' : 'The AI assistant is not connected. These help pages match your question.'}</Note>}{m.a.articles.length ? <ul>{m.a.articles.map((x) => <li key={x.id}><a href={`/help#${x.id}`}>{x.title}</a>. <span className="muted">{x.summary}</span></li>)}</ul> : m.a.mode !== 'AI' && <p>No help page matches. Try other words, or <Link href="/contact">send us a message</Link>.</p>}{m.a.suggestSupport && <p><Link href="/app/support">Open a support ticket</Link></p>}</div>}</section>)}</div>
+    {!log.length && <div className="row">{STARTERS.map((s) => <button key={s} className="btn sm" onClick={() => ask(s)}>{s}</button>)}</div>}
+    <form className="stack" onSubmit={(e) => { e.preventDefault(); void ask(q); }}><div className="field"><label htmlFor="ask">Your question</label><textarea id="ask" value={q} onChange={(e) => setQ(e.target.value)} maxLength={1000} required /></div><div className="field"><label htmlFor="about">About a checked domain <span className="muted" style={{ fontWeight: 400 }}>(optional)</span></label><input id="about" value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="example.com" maxLength={253} /></div><div><button className="btn primary" disabled={busy}>{busy ? 'Asking…' : 'Ask'}</button></div></form></div>;
+}

@@ -1,0 +1,21 @@
+'use client';
+import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import type { ApiClientError } from '@search-it/contracts';
+import { api } from '@/lib/api';
+import { Form, Loading, Note, Problem } from './ui';
+const Box = ({ title, children }: { title: string; children: React.ReactNode }) => <div className="stack" style={{ width: 'min(460px, 100% - 32px)', marginInline: 'auto', paddingBlock: '48px 80px', gap: 24 }}><h1>{title}</h1>{children}</div>;
+/** Only same-site paths are followed after sign-in. */
+const next = () => { const n = new URLSearchParams(location.search).get('next') ?? ''; return /^\/(app|admin)(\/[\w/-]*)?$/.test(n) ? n : '/app'; };
+const token = () => new URLSearchParams(location.hash.slice(1)).get('token') ?? '';
+export function Login() {
+  const [cred, setCred] = useState<{ email: string; password: string } | null>(null);
+  const go = async (v: object) => { const r = await api<{ mfaRequired?: boolean }>('/auth/login', { body: v }); if (r.mfaRequired) setCred(v as never); else location.assign(next()); };
+  return <Box title="Sign in">{cred ? <div key="code" className="stack"><p>Enter the code from your authenticator app. You can use a recovery code instead.</p><Form key="c" submit="Confirm" action={(v) => go({ ...cred, ...v })} fields={[{ name: 'code', label: 'Code', required: true, autoComplete: 'one-time-code' }]} /><button className="btn quiet" onClick={() => setCred(null)}>Use another account</button></div> : <div key="pw" className="stack"><Form key="p" submit="Sign in" action={go} fields={[{ name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'username' }, { name: 'password', label: 'Password', type: 'password', required: true, autoComplete: 'current-password' }]} /><p><Link href="/forgot">I forgot my password</Link></p><p>New here? <Link href="/register">Create an account</Link></p></div>}</Box>;
+}
+export function Register() {
+  return <Box title="Create an account"><p>Free to use. Monitor up to three domains and keep your results.</p><Form submit="Create account" action={async (v) => { await api('/auth/register', { body: v }); await api('/auth/login', { body: { email: v.email, password: v.password } }); location.assign('/app'); }} fields={[{ name: 'name', label: 'Name', required: true, autoComplete: 'name' }, { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' }, { name: 'password', label: 'Password', type: 'password', required: true, autoComplete: 'new-password', hint: 'At least 12 characters. Several unrelated words work well.' }, { name: 'marketingConsent', label: 'Send me safety tips and product news by email', type: 'checkbox', hint: 'You can turn this off at any time.' }]} /><p>Already have one? <Link href="/login">Sign in</Link></p></Box>;
+}
+export function Forgot() { return <Box title="Reset your password"><Form submit="Send reset link" done="If an account uses that address, a reset link is on its way." action={(v) => api('/auth/forgot', { body: v })} fields={[{ name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' }]} /></Box>; }
+export function Reset() { const [done, setDone] = useState(false); return <Box title="Choose a new password">{done ? <Note tone="good">Your password was changed and other devices were signed out. <Link href="/login">Sign in</Link></Note> : <Form submit="Save password" action={async (v) => { await api('/auth/reset', { body: { ...v, token: token() } }); history.replaceState(null, '', '/reset'); setDone(true); }} fields={[{ name: 'password', label: 'New password', type: 'password', required: true, autoComplete: 'new-password', hint: 'At least 12 characters.' }]} />}</Box>; }
+export function VerifyEmail() { const [s, setS] = useState<'wait' | 'ok' | ApiClientError>('wait'), ran = useRef(false); useEffect(() => { if (ran.current) return; ran.current = true; const t = token(); history.replaceState(null, '', '/verify-email'); api('/auth/verify-email', { body: { token: t } }).then(() => setS('ok'), setS); }, []); return <Box title="Confirm your email">{s === 'wait' ? <Loading rows={1} /> : s === 'ok' ? <Note tone="good">Your email address is confirmed. <Link href="/app">Open your dashboard</Link></Note> : <><Problem error={s} /><p>Sign in and ask for a new link in Settings.</p></>}</Box>; }
