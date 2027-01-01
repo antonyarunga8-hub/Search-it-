@@ -1,0 +1,6 @@
+{
+  "name": "@search-it/tests", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": { "test": "vitest run", "test:unit": "vitest run --project unit --project component", "test:integration": "vitest run --project integration", "test:e2e": "playwright test", "typecheck": "tsc --noEmit", "capture:screenshots": "node capture/screenshots.ts", "capture:video": "node capture/walkthrough.ts" },
+  "dependencies": { "@search-it/ai": "workspace:*", "@search-it/api": "workspace:*", "@search-it/contracts": "workspace:*", "@search-it/database": "workspace:*", "@search-it/domain-intelligence": "workspace:*", "@search-it/shared": "workspace:*", "@search-it/ui": "workspace:*", "@search-it/workers": "workspace:*" },
+  "devDependencies": { "@axe-core/playwright": "^4.10.0", "@playwright/test": "^1.55.0", "@testing-library/react": "^16.0.0", "@testing-library/user-event": "^14.6.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "@vitejs/plugin-react": "^6.0.0", "jsdom": "^26.0.0", "lucide-react": "^0.500.0", "next": "^16.5.3", "react": "^19.3.1", "react-dom": "^19.3.1", "sharp": "^0.35.6", "vitest": "^5.0.0" }
+}

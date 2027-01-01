@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["dom", "dom.iterable", "ES2023"], "module": "esnext", "moduleResolution": "bundler", "strict": true, "noEmit": true, "allowImportingTsExtensions": true,
+    "jsx": "react-jsx", "skipLibCheck": true, "esModuleInterop": true, "types": ["node", "../apps/api/node_modules/@types/multer"], "experimentalDecorators": true, "emitDecoratorMetadata": true, "strictPropertyInitialization": false,
+    "paths": { "@/*": ["../apps/web/*"], "@search-it/api": ["../apps/api/src/app.ts"], "@search-it/api/*": ["../apps/api/src/*"] }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}
