@@ -1,7 +1,7 @@
 # Build from the repository root:
 #   docker build -f infrastructure/docker/Dockerfile --target api -t search-it-api .
 # Targets: migrate, api, worker, web
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 RUN corepack enable
 WORKDIR /repo
 
@@ -29,7 +29,7 @@ RUN pnpm --filter @search-it/api deploy --prod --legacy /out/api && pnpm --filte
 FROM build AS migrate
 CMD ["sh", "-c", "pnpm db:migrate && pnpm db:seed"]
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:26-bookworm-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
