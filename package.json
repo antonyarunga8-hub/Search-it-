@@ -17,6 +17,7 @@
     "dev:web": "pnpm --filter @search-it/web run dev",
     "typecheck": "pnpm -r --if-present run typecheck",
     "lint": "eslint .",
+    "brand": "node packages/ui/brand/build.mjs",
     "test": "pnpm --filter @search-it/tests run test",
     "test:e2e": "pnpm --filter @search-it/tests run test:e2e",
     "secrets:scan": "node infrastructure/secret-scan.mjs"

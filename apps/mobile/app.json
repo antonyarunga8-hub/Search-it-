@@ -7,11 +7,6 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#123a6b"
-    },
     "ios": {
       "bundleIdentifier": "com.searchit.app",
       "supportsTablet": true,
@@ -23,6 +18,7 @@
       "package": "com.searchit.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
+        "monochromeImage": "./assets/monochrome.png",
         "backgroundColor": "#123a6b"
       },
       "permissions": [
@@ -38,7 +34,16 @@
     "plugins": [
       "expo-secure-store",
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#123a6b"
+        }
+      ]
     ]
   }
 }

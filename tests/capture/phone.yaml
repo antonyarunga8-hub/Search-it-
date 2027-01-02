@@ -1,0 +1,51 @@
+# Drives the installed Android or iPhone app with Maestro. EMAIL and PASSWORD belong to an account made for this run.
+appId: com.searchit.app
+---
+- launchApp: { clearState: true }
+- extendedWaitUntil: { visible: "Check address", timeout: 120000 }
+- takeScreenshot: 01-check
+- tapOn: "example.com"
+- inputText: "https://paypal.com.account-check.net/login"
+- hideKeyboard: { optional: true }
+- takeScreenshot: 02-address
+- launchApp: { stopApp: true }
+- extendedWaitUntil: { visible: "Check address", timeout: 60000 }
+- tapOn: "example.com"
+- inputText: "wikipedia.org"
+- hideKeyboard: { optional: true }
+- tapOn: "Check address"
+- extendedWaitUntil: { visible: ".*checks got an answer.*", timeout: 120000 }
+- waitForAnimationToEnd
+- takeScreenshot: 03-report
+- launchApp: { stopApp: true }
+- extendedWaitUntil: { visible: "Check address", timeout: 60000 }
+- tapOn: "Account.*"
+- extendedWaitUntil: { visible: "Create an account instead", timeout: 30000 }
+- takeScreenshot: 04-sign-in
+- tapOn: { text: "Email", index: 1 }
+- inputText: "${EMAIL}"
+- hideKeyboard: { optional: true }
+- tapOn: { text: "Password", index: 1 }
+- inputText: "${PASSWORD}"
+- hideKeyboard: { optional: true }
+- tapOn: { text: "Sign in", index: 1 }
+- tapOn: { text: "Not Now", optional: true }
+- extendedWaitUntil: { visible: "Sign out", timeout: 60000 }
+- takeScreenshot: 05-account
+- tapOn: "Monitoring.*"
+- tapOn: { text: "Domain", index: 1 }
+- inputText: "wikipedia.org"
+- hideKeyboard: { optional: true }
+- tapOn: "Monitor every day"
+- extendedWaitUntil: { visible: "Every 24 hours.*", timeout: 60000 }
+- takeScreenshot: 06-monitoring
+- tapOn: "Alerts.*"
+- extendedWaitUntil: { visible: "No changes found.*", timeout: 30000 }
+- takeScreenshot: 07-alerts
+- tapOn: "Ask.*"
+- tapOn: { text: "Your question", index: 1 }
+- inputText: "How do I monitor a domain?"
+- hideKeyboard: { optional: true }
+- tapOn: { text: "Ask", index: 0 }
+- extendedWaitUntil: { visible: "The AI assistant is not connected.*", timeout: 30000 }
+- takeScreenshot: 08-assistant

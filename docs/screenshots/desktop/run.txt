@@ -1,7 +1,0 @@
-.env not found. Continuing without it.
-Created operator@search-it.local. Sign in and turn on two-step verification to use the admin tools.
-origin http://tauri.localhost
-signed in: Hello, Operator
-report shown
-session survived a restart
-signed out
