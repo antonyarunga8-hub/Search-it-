@@ -5,9 +5,17 @@ export class DomainInputError extends Error { constructor(message: string) { sup
 
 export interface NormalizedDomain { hostname: string; unicode: string; registrable: string; suffix: string; isSubdomain: boolean }
 
+/** Removes quotes and brackets that come along with pasted text. One pass from each end, so long input stays cheap. */
+function unwrap(text: string): string {
+  let start = 0, end = text.length;
+  while (start < end && `<"'(`.includes(text[start]!)) start++;
+  while (end > start && `>"'),`.includes(text[end - 1]!)) end--;
+  return text.slice(start, end);
+}
+
 /** Accepts a bare domain, URL or pasted text and returns a canonical public hostname. */
 export function normalizeDomain(raw: string): NormalizedDomain {
-  let value = raw.trim().replace(/^[<"'(]+|[>"'),]+$/g, '');
+  let value = unwrap(raw.trim());
   if (!value) throw new DomainInputError('Enter a domain or web address.');
   if (value.length > 2048) throw new DomainInputError('That address is too long.');
   if (/\s/.test(value)) throw new DomainInputError('A domain cannot contain spaces.');

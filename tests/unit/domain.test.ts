@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { editDistance, findLookalikes, normalizeDomain, parseCsv, searchHelp, toCsv, tryNormalize } from '@search-it/shared';
 describe('domain normalisation', () => {
   it.each([['https://WWW.Example.com:443/a?b#c', 'www.example.com', 'example.com'], ['example.co.ke', 'example.co.ke', 'example.co.ke'], ['  shop.example.co.uk. ', 'shop.example.co.uk', 'example.co.uk'], ['https://paypal.com@evil.example.org/x', 'evil.example.org', 'example.org'], ['bücher.de', 'xn--bcher-kva.de', 'xn--bcher-kva.de']])('%s', (i, host, reg) => { const n = normalizeDomain(i); expect([n.hostname, n.registrable]).toEqual([host, reg]); });
+  it('unwraps pasted text and stays fast on hostile input', () => { expect(normalizeDomain(`<"example.com">,`).hostname).toBe('example.com'); const t = performance.now(); expect(tryNormalize(')'.repeat(200_000) + 'x')).toBeNull(); expect(performance.now() - t).toBeLessThan(500); });
   it.each(['', 'localhost', '127.0.0.1', 'http://[::1]/', '2130706433', 'http://0x7f.1/', 'a b.com', 'co.uk', 'server.internal', 'x'.repeat(64) + '.com', 'javascript:alert(1)', 'file:///etc/passwd'])('refuses %s', (i) => expect(tryNormalize(i)).toBeNull());
 });
 describe('look-alike names', () => {

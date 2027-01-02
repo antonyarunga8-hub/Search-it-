@@ -7,6 +7,7 @@ import { readPage } from './page-facts.js';
 import { runCheck, type CheckResult } from './check.js';
 
 export interface TlsFacts { authorized: boolean; error?: string; issuer?: string; subject?: string; validFrom?: string; validTo?: string; daysLeft?: number; protocol?: string | null; organization?: string; names: number }
+/** Reads a certificate, including a bad one, so the report can say what is wrong with it. Nothing is sent and the result records whether it was trusted. */
 export async function inspectTls(host: string): Promise<TlsFacts> {
   const address = await pinAddress(host);
   return new Promise((resolve, reject) => {
