@@ -30,3 +30,10 @@ test('the home page meets the Core Web Vitals targets in this lab run', async ({
   const v = await page.evaluate(() => new Promise<{ lcp: number; cls: number; js: number }>((done) => { let lcp = 0, cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); new PerformanceObserver((l) => { for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); setTimeout(() => done({ lcp, cls, js: (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).filter((r) => r.name.endsWith('.js')).reduce((a, r) => a + r.encodedBodySize, 0) }), 800); }));
   console.log(`home page: LCP ${Math.round(v.lcp)} ms, CLS ${v.cls.toFixed(3)}, JavaScript ${Math.round(v.js / 1024)} kB`); expect(v.lcp).toBeLessThan(2500); expect(v.cls).toBeLessThan(0.1); expect(v.js).toBeLessThan(500 * 1024);
 });
+test('staff charts show their bars and table buttons are not cut off', async ({ page }) => {
+  await signUpAdmin(page); await page.goto('/report/shop.example.com?check=1'); await page.getByRole('heading', { name: 'What we could not verify' }).waitFor();
+  await page.goto('/admin'); await expect(page.getByRole('listitem').filter({ hasText: 'No warnings found' }).first()).toBeVisible(); await page.goto('/admin/analytics'); await expect(page.locator('.bars .fill').first()).toBeVisible();
+  await page.goto('/app/monitors'); await page.getByLabel('Domain', { exact: true }).fill('a-rather-long-name.shop.example.com'); await page.getByRole('button', { name: 'Start monitoring' }).click(); await page.getByRole('button', { name: 'Remove' }).waitFor();
+  const [pause, remove, table] = await Promise.all([page.getByRole('button', { name: 'Pause' }).boundingBox(), page.getByRole('button', { name: 'Remove' }).boundingBox(), page.getByRole('region', { name: 'Monitored domains' }).boundingBox()]);
+  expect(remove!.x).toBeGreaterThanOrEqual(pause!.x + pause!.width); expect(remove!.x + remove!.width).toBeLessThanOrEqual(table!.x + table!.width);
+});

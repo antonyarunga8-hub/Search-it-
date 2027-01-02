@@ -49,7 +49,7 @@ export async function rdapChecks(domain: string): Promise<{ registration: Regist
       if (hold.length) return { status: 'FAIL', summary: `The registry has suspended this domain (${hold.join(', ')}).`, data: { ...r } };
       const exp = r.expiresAt ? Date.parse(r.expiresAt) - Date.now() : null;
       if (exp !== null && exp < 0) return { status: 'WARN', summary: 'The registration date has passed its expiry.', data: { ...r } };
-      return { status: 'PASS', summary: `Registered${r.registrar ? ` through ${r.registrar}` : ''}.`, data: { ...r } };
+      return { status: 'PASS', summary: `Registered${r.registrar ? ` through ${r.registrar.replace(/\.$/, "")}` : ''}.`, data: { ...r } };
     }),
     runCheck({ id: 'rdap.age', dimension: 'registration', title: 'Domain age', source, confidence: 'HIGH', limitations: ['Age alone proves nothing: old domains can be sold or hacked, and new businesses have new domains.'] }, async () => {
       const g = gate(); if (g) return { ...g, status: 'UNAVAILABLE', summary: g.summary };
