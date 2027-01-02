@@ -13,5 +13,6 @@
 | Records | An insider alters the audit log | HMAC chain, triggers, daily check | Removal of the newest entries |
 | Visitors | Script injection through content, titles or reports | Nonce policy, React escaping, no raw HTML | Browser bugs |
 | Service | Floods of checks | Limits per address and plan, shared runs, size and time limits | Distributed attacks need protection at the network edge |
+| Service | A checked site sends a page built to freeze our parser | Pages are read in one pass without building a tree, with size limits. Tests use 1.5 MB hostile pages | Each check still costs some processor time |
 | Supply chain | A malicious or vulnerable package | Lockfile, install scripts limited to a named list, audit, CodeQL, Dependabot | A new, unreported compromise |
 | Secrets | A key is committed | `.gitignore`, secret scan in CI | Patterns the scan does not know |
