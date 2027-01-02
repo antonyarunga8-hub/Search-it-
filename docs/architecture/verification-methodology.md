@@ -39,7 +39,7 @@ The rules run in this order (`packages/shared/src/assess.ts`):
 
 1. A failed reputation or identity check gives **High risk**.
 2. If DNS or every reputation source failed to answer, the result is **Not enough evidence**.
-3. Any other failure or warning gives **Caution**.
+3. Any other failure or warning gives **Take care**.
 4. If the certificate check or the visit did not complete, the result is **Not enough evidence**.
 5. Otherwise the result is **No warnings found**.
 

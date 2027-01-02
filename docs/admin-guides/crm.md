@@ -1,5 +1,7 @@
 # CRM
 
+![A contact with its source and history](../../assets/screenshots/admin/13-crm-contact.jpg)
+
 Contacts come from real events: a sign-up, the contact form, a support ticket, an import, or a person you add. Each one records its source and the reason you may hold it.
 
 - **Contacts:** search, filter by stage, open a contact to see history, deals, follow-ups, tickets and invoices.

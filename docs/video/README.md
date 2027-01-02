@@ -15,7 +15,7 @@ It was recorded on a local installation with live domain checks. The bar at the 
 | 0:42 | The user dashboard |
 | 0:46 | Monitoring repeats the check and raises alerts |
 | 0:54 | The assistant. AI is not connected here, so it searches the help pages and says so |
-| 1:00 | Plans and payment methods. No provider is connected on this installation |
+| 1:01 | Plans and payment methods. No provider is connected on this installation |
 | 1:08 | Account security and personal data |
 | 1:17 | Staff area: operations overview |
 | 1:23 | CRM: contacts come only from real sign-ups, requests or approved imports |
@@ -24,9 +24,9 @@ It was recorded on a local installation with live domain checks. The bar at the 
 | 1:47 | Analytics from this installation |
 | 1:55 | Billing operations, providers and webhooks |
 | 2:03 | Security centre |
-| 2:09 | Audit log |
+| 2:10 | Audit log |
 | 2:17 | Integrations show their true state |
-| 2:26 | The same site on a phone. Desktop and mobile apps use the same API |
+| 2:27 | The same site on a phone. Desktop and mobile apps use the same API |
 | 2:36 | No report can prove that a website is safe. Search-it shows the evidence |
 
 ## Record it again

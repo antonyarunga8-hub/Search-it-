@@ -22,7 +22,7 @@ RESTORE_URL=postgresql://.../restored infrastructure/backup/restore.sh /backups/
 The script verifies the checksum and refuses a database that already has tables. Then:
 
 1. Point `DATABASE_URL` at the restored database and use the original `ENCRYPTION_KEY` and `AUDIT_KEY`.
-2. Start the API, sign in, and open **Audit log > Verify the chain**.
+2. Start the API, sign in, and open **Audit log > Check the chain**.
 3. Compare recent payments with each provider, because payments made after the backup are missing. Stripe can send recent events again from its dashboard.
 4. Start the worker last. It resumes monitoring and renewals.
 

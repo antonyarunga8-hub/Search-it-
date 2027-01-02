@@ -13,6 +13,8 @@ First version.
 - **Apps**: web, Windows, macOS, Linux, Android and iOS builds.
 - **Payments**: code for Stripe, PayPal, M-Pesa and bank transfer. Nothing is connected until an operator adds credentials.
 
+- **Brand**: a logo, icons and social pictures drawn from one source file, used in every app, in printed reports and in emails.
+
 ### Known limits
 
 - No payment, email, AI or commercial reputation provider has been connected or tested against a live account.

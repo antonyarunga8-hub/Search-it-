@@ -37,3 +37,10 @@ test('staff charts show their bars and table buttons are not cut off', async ({ 
   const [pause, remove, table] = await Promise.all([page.getByRole('button', { name: 'Pause' }).boundingBox(), page.getByRole('button', { name: 'Remove' }).boundingBox(), page.getByRole('region', { name: 'Monitored domains' }).boundingBox()]);
   expect(remove!.x >= pause!.x + pause!.width || remove!.y >= pause!.y + pause!.height).toBe(true); expect(remove!.x + remove!.width).toBeLessThanOrEqual(table!.x + table!.width);
 });
+test('the brand files named in the page head are really served', async ({ page, request }) => {
+  await page.goto('/'); const urls = await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"], meta[property="og:image"], meta[name="twitter:image"]').evaluateAll((l) => l.map((e) => new URL(e.getAttribute('href') ?? e.getAttribute('content')!, location.href).pathname));
+  expect(urls).toEqual(expect.arrayContaining(['/favicon.ico', '/icon.svg', '/icons/apple-touch-icon.png', '/manifest.webmanifest', '/og.jpg']));
+  const manifest = await (await request.get('/manifest.webmanifest')).json() as { icons: { src: string }[] };
+  for (const u of [...urls, ...manifest.icons.map((i) => i.src)]) { const r = await request.get(u); expect(r.status(), u).toBe(200); expect(r.headers()['content-type'], u).toMatch(/^(image\/|application\/manifest\+json)/); }
+  await expect(page.getByRole('banner').getByRole('img', { name: 'Search-it' })).toBeVisible();
+});

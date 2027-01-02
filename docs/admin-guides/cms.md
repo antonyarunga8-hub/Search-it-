@@ -1,5 +1,7 @@
 # Content
 
+![The editor](../../assets/screenshots/admin/15-cms-editor.jpg)
+
 ```mermaid
 stateDiagram-v2
   [*] --> Draft

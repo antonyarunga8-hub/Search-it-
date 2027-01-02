@@ -1,5 +1,7 @@
 # Plans and billing
 
+![The billing page with no provider connected](../../assets/screenshots/web/24-subscription-and-billing.jpg)
+
 | | Free | Pro | Business |
 |---|---|---|---|
 | Checks a day | 25 | 250 | 2,500 |

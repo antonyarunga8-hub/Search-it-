@@ -52,7 +52,7 @@ Not tested: real devices, screen readers, heavy load, or any live provider accou
 | An unused option could turn off certificate validation | Removed |
 | Two CodeQL alerts, one critical and one high | Open. They describe intended behaviour, explained in the [threat model](security/threat-model.md). The owner should review and dismiss them |
 | Two moderate advisories in `minimatch` | Open. Used only by Expo's build tools |
-| Dependency review on pull requests | Fails until **Dependency graph** is switched on in the repository settings |
+| Dependency review on pull requests | The dependency graph it needs was switched on after this report's commit |
 
 There has been no independent penetration test.
 
@@ -79,7 +79,7 @@ Settings are listed in [environment variables](development/environment.md).
 
 ## 8. Documentation and screenshots
 
-Start at the [documentation index](README.md). The [screenshots](screenshots/README.md) show the running application with live results.
+Start at the [documentation index](README.md). The [screenshots](../assets/screenshots/SCREENSHOT-INDEX.md) show the running application with live results.
 
 ## 9. Video
 

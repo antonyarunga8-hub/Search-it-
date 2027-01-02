@@ -1,5 +1,7 @@
 # Marketing
 
+![The calendar](../../assets/screenshots/marketing/01-calendar.jpg)
+
 ## Calendar
 
 The seed adds a six-month plan with briefs, audiences, keywords and sources, and six draft campaigns. An entry moves from Planned to Drafted, Approved and Published. Publishing needs approval by an administrator and the address of the real post. Editing an approved entry removes the approval.

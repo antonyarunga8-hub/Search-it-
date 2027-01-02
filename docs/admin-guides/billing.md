@@ -1,5 +1,7 @@
 # Billing operations
 
+![Plans and payment providers](../../assets/screenshots/admin/17-plans-and-providers.jpg)
+
 Plans have no price until you set one: **Billing > Plans > Monthly price**, then **Put on sale**.
 
 ## Connect a provider

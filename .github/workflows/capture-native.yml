@@ -1,6 +1,6 @@
 name: Capture native apps
 # Push to a branch named docs/native-* to start. Opens the built Android, iPhone, Linux and macOS apps against a new,
-# empty installation and commits what they really show. A platform that fails adds no pictures.
+# empty installation and commits what they really show. Add "only" and a platform to run one, as in docs/native-only-linux-1. A platform that fails adds no pictures.
 on:
   push: { branches: ["docs/native-*"] }
   workflow_dispatch:
@@ -10,7 +10,7 @@ env:
   MAESTRO_SHA256: 8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500
 jobs:
   android:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && (!contains(github.ref_name, 'only') || contains(github.ref_name, 'android'))
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env: { EXPO_PUBLIC_API_URL: "http://10.0.2.2:4000/api" }
@@ -44,7 +44,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with: { name: shots-android, path: assets/screenshots/mobile/android, if-no-files-found: warn }
   ios:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && (!contains(github.ref_name, 'only') || contains(github.ref_name, 'ios'))
     runs-on: macos-latest
     timeout-minutes: 90
     env: { EXPO_PUBLIC_API_URL: "http://localhost:4000/api" }
@@ -69,7 +69,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with: { name: shots-ios, path: assets/screenshots/mobile/ios, if-no-files-found: warn }
   linux:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && (!contains(github.ref_name, 'only') || contains(github.ref_name, 'linux'))
     runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:
@@ -83,7 +83,7 @@ jobs:
       - run: pnpm --filter @search-it/desktop tauri build --no-bundle
       - run: cargo install tauri-driver --locked
       - run: pnpm --filter @search-it/tests exec playwright install --with-deps chromium
-      - run: bash tests/capture/start.sh web
+      - run: CORS_ORIGINS=tauri://localhost bash tests/capture/start.sh web
       - name: Use the app
         run: |
           set -o pipefail
@@ -92,7 +92,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with: { name: shots-linux, path: assets/screenshots/desktop/linux, if-no-files-found: warn }
   macos:
-    if: github.actor != 'github-actions[bot]'
+    if: github.actor != 'github-actions[bot]' && (!contains(github.ref_name, 'only') || contains(github.ref_name, 'macos'))
     runs-on: macos-latest
     timeout-minutes: 60
     env: { VITE_API_URL: "http://localhost:4000/api" }

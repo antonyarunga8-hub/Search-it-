@@ -18,4 +18,4 @@ try {
   await type(email, o.email); await type(await field('Password'), o.password); await press('Sign in'); await type(await field('Code'), await nextCode(o)); await press('Confirm');
   await find("//button[normalize-space(.)='Sign out']", 60); await sleep(3000); shot('02-dashboard'); console.log('signed in');
   await type(await find('//main//input'), 'wikipedia.org\uE007'); await find("//h2[normalize-space(.)='What we could not verify']", 90); await sleep(1500); shot('03-report'); console.log('report shown');
-} finally { await wd('DELETE', s).catch(() => undefined); driver.kill(); }
+} catch (e) { const body = Object.values(await wd('POST', `${s}/element`, { using: 'xpath', value: '//body' }))[0] as string; console.error('The window shows:', (await wd('GET', `${s}/element/${body}/text`)).slice(0, 400)); throw e; } finally { await wd('DELETE', s).catch(() => undefined); driver.kill(); }
