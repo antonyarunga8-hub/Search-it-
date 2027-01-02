@@ -62,7 +62,7 @@ jobs:
         working-directory: apps/mobile
       - working-directory: apps/mobile/ios
         run: |
-          ws=$(ls -d *.xcworkspace); xcodebuild -workspace "$ws" -scheme "${ws%.xcworkspace}" -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -20; test "${PIPESTATUS[0]}" -eq 0
+          ws=$(ls -d *.xcworkspace); xcodebuild -workspace "$ws" -scheme "${ws%.xcworkspace}" -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO | tail -20; test "${PIPESTATUS[0]}" -eq 0
       - run: bash tests/capture/phone.sh prepare
       - run: bash tests/capture/phone.sh ios
       - if: always()

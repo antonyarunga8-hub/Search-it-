@@ -40,10 +40,11 @@ jobs:
       - run: pnpm --filter "@search-it/contracts" --filter "@search-it/shared" --filter "@search-it/ui" build
       - run: pnpm exec expo prebuild --platform ios
         working-directory: apps/mobile
-      # Simulator build: an installable iPhone build needs an Apple Developer certificate.
+      # Simulator build: an installable iPhone build needs an Apple Developer certificate. It is signed without an
+      # identity, because iOS refuses the Keychain, and so sign-in, to an app with no signature at all.
       - name: Build for the simulator
         working-directory: apps/mobile/ios
         run: |
-          ws=$(ls -d *.xcworkspace); xcodebuild -workspace "$ws" -scheme "${ws%.xcworkspace}" -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tail -40; test "${PIPESTATUS[0]}" -eq 0
+          ws=$(ls -d *.xcworkspace); xcodebuild -workspace "$ws" -scheme "${ws%.xcworkspace}" -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO | tail -40; test "${PIPESTATUS[0]}" -eq 0
       - uses: actions/upload-artifact@v7
         with: { name: search-it-ios-simulator, path: "apps/mobile/ios/build/Build/Products/Release-iphonesimulator/*.app", if-no-files-found: error }
