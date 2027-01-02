@@ -22,4 +22,6 @@ for try in 1 2 3; do
 done
 cat maestro.log
 find "$raw" -name '0*.png' | while read -r f; do node -e 'require("module").createRequire(process.cwd()+"/tests/package.json")("sharp")(process.argv[1]).flatten({background:"#fff"}).jpeg({quality:84}).toFile(process.argv[2])' "$f" "$out/$(basename "$f" .png).jpg"; done; ls "$out"
+# The screen where it stopped helps to repair the script. index.ts refuses this file, so it cannot be published by mistake.
+if [ $status != 0 ]; then if [ "$1" = android ]; then adb exec-out screencap -p > stop.png; else xcrun simctl io booted screenshot stop.png; fi; node -e 'require("module").createRequire(process.cwd()+"/tests/package.json")("sharp")("stop.png").jpeg().toFile(process.argv[1])' "$out/stopped.jpg"; fi
 [ $status = 0 ] || { echo "::error::$(grep -vE 'COMPLETED' maestro.log | tail -c 900 | tr '\n' ' ')"; exit 1; }

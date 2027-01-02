@@ -12,8 +12,7 @@ appId: com.searchit.app
 - extendedWaitUntil: { visible: "Check address", timeout: 60000 }
 - tapOn: "example.com"
 - inputText: "wikipedia.org"
-- hideKeyboard: { optional: true }
-- tapOn: "Check address"
+- pressKey: Enter
 - extendedWaitUntil: { visible: ".*checks got an answer.*", timeout: 120000 }
 - waitForAnimationToEnd
 - takeScreenshot: 03-report
