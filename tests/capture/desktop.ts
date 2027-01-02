@@ -1,13 +1,18 @@
 /** Drives the built Windows app through its debugging port: signs in, checks a domain, and confirms the session survives a restart. Usage: node capture/desktop.ts <path to search-it.exe> */
 import { chromium, type Browser } from '@playwright/test';
-import { spawn, type ChildProcess } from 'node:child_process';
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { nextCode, operator, ROOT, signIn } from './session.ts';
 const PORT = 9333, exe = process.argv[2]!;
 // The operator needs two-step verification first, which is set up once on the website.
 const b0 = await chromium.launch(); await signIn(await b0.newPage()); await b0.close(); const o = operator();
-async function start(): Promise<[ChildProcess, Browser]> { const c = spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT}` } }); for (let i = 0; i < 60; i++) { try { return [c, await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`)]; } catch { await new Promise((r) => setTimeout(r, 1000)); } } c.kill(); throw new Error('The app window did not open.'); }
+async function start(): Promise<[ChildProcess, Browser]> {
+  const c = spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${PORT} --remote-allow-origins=*` } }); let why = '';
+  c.stderr.on('data', (d) => { why += String(d); }); c.on('error', (e) => { why += e.message; });
+  for (let i = 0; i < 120 && c.exitCode === null; i++) { try { return [c, await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`)]; } catch (e) { if (i === 119) why += (e as Error).message.slice(0, 300); await new Promise((r) => setTimeout(r, 1000)); } }
+  const views = execFileSync('tasklist', { encoding: 'utf8' }).split('\n').filter((l) => /webview|search-it/i.test(l)).length; c.kill(); throw new Error(`The app window did not open. Exit code ${c.exitCode}, ${views} app processes. ${why}`);
+}
 const stop = async (c: ChildProcess, b: Browser) => { await b.close(); const gone = new Promise((r) => c.once('exit', r)); c.kill(); await gone; await new Promise((r) => setTimeout(r, 2000)); };
 const out = resolve(ROOT, 'docs/screenshots/desktop'); mkdirSync(out, { recursive: true });
 let [app, browser] = await start();
