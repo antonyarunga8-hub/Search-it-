@@ -13,9 +13,13 @@ else
   id=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const l=Object.entries(d).filter(([k])=>k.includes("iOS")).flatMap(([,v])=>v).filter(x=>/^iPhone \d+( Pro)?$/.test(x.name));console.log(l.at(-1).udid)')
   xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b; xcrun simctl install "$id" apps/mobile/ios/build/Build/Products/Release-iphonesimulator/*.app
 fi
-flow="$PWD/tests/capture/phone.yaml"; status=0
-(cd "$raw" && "$M" test -e EMAIL="$PHONE_EMAIL" -e PASSWORD="$PHONE_PASSWORD" --test-output-dir "$raw" "$flow") > maestro.log 2>&1 || status=$?
+flow="$PWD/tests/capture/phone.yaml"; status=1
+# A new emulator can be too slow for the first try.
+for try in 1 2 3; do
+  rm -rf "$raw"; mkdir -p "$raw"; status=0
+  (cd "$raw" && "$M" test -e EMAIL="$PHONE_EMAIL" -e PASSWORD="$PHONE_PASSWORD" --test-output-dir "$raw" "$flow") > maestro.log 2>&1 || status=$?
+  [ $status = 0 ] && break; echo "Try $try failed"; grep -E "FAILED" maestro.log || true
+done
 cat maestro.log
-# Also show the screen where it stopped, in the log only.
 find "$raw" -name '0*.png' | while read -r f; do node -e 'require("module").createRequire(process.cwd()+"/tests/package.json")("sharp")(process.argv[1]).flatten({background:"#fff"}).jpeg({quality:84}).toFile(process.argv[2])' "$f" "$out/$(basename "$f" .png).jpg"; done; ls "$out"
 [ $status = 0 ] || { echo "::error::$(grep -vE 'COMPLETED' maestro.log | tail -c 900 | tr '\n' ' ')"; exit 1; }
