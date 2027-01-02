@@ -120,16 +120,16 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with: { name: shots-android, path: assets/screenshots/mobile/android }
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with: { name: shots-ios, path: assets/screenshots/mobile/ios }
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with: { name: shots-linux, path: assets/screenshots/desktop/linux }
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with: { name: shots-macos, path: assets/screenshots/desktop/macos }
       - run: |
