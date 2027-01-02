@@ -224,7 +224,7 @@ export function createClient(opts: ClientOptions) {
       });
     } catch { throw new ApiClientError(0, 'NETWORK', 'Could not reach Search-it. Check your connection and try again.'); }
     const raw = await res.text();
-    let data: any = null;
+    let data: any;
     try { data = raw ? JSON.parse(raw) : null; } catch { data = raw; }
     if (!res.ok) throw new ApiClientError(res.status, data?.code ?? 'HTTP_' + res.status, data?.message ?? `The request failed (${res.status}).`, data?.details);
     return data as T;

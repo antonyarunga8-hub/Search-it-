@@ -48,10 +48,11 @@ export class AppGuard implements CanActivate {
 
     const header = req.headers.authorization, bearer = header?.startsWith('Bearer ') ? header.slice(7) : null;
     const cookie = bearer ? null : readCookie(req, COOKIE);
+    // The desktop and mobile apps have their own origins. They never use the cookie, so a listed origin is fine without one.
     // Custom headers cannot be sent cross-origin without a CORS preflight, which only trusted origins pass.
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !bearer && !meta('noCsrf')) {
       const origin = req.headers.origin;
-      if (!req.headers['x-search-it-client'] || (origin && origin !== this.core.appUrl)) { await this.core.security('CSRF_BLOCKED', 'MEDIUM', `Blocked a cross-site ${req.method} request.`, { ip: req.ip }); throw new AppError(403, 'CSRF', 'This request did not come from the Search-it app.'); }
+      if (!req.headers['x-search-it-client'] || (origin && origin !== this.core.appUrl && (cookie || !this.core.appOrigins.includes(origin)))) { await this.core.security('CSRF_BLOCKED', 'MEDIUM', `Blocked a cross-site ${req.method} request.`, { ip: req.ip }); throw new AppError(403, 'CSRF', 'This request did not come from the Search-it app.'); }
     }
     const token = bearer ?? cookie;
     if (token) req.auth = (token.startsWith('sik_') ? await this.apiKey(token, !!meta('apiKey')) : await this.session(token)) ?? undefined;
@@ -87,7 +88,7 @@ export class AppGuard implements CanActivate {
   private async apiKey(token: string, allowed: boolean): Promise<Auth | null> {
     if (!allowed) throw new AppError(403, 'API_KEY_NOT_ALLOWED', 'API keys cannot be used for this address.');
     const k = await this.core.db.apiKey.findUnique({ where: { keyHash: sha256(token) }, include: { user: true } });
-    if (!k || k.revokedAt || k.user.disabledAt || (await planOf(this.core, k.userId)) !== 'BUSINESS') return null;
+    if (!k || k.revokedAt || k.user.disabledAt || (await planOf(this.core, k.userId)) !== 'BUSINESS') throw new AppError(401, 'API_KEY_INVALID', 'This API key is wrong, revoked, or belongs to an account without the Business plan.');
     await this.core.db.apiKey.update({ where: { id: k.id }, data: { lastUsedAt: new Date() } });
     return { user: k.user, session: null, permissions: [], viaApiKey: true };
   }

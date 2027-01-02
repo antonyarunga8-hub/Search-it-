@@ -1,12 +1,13 @@
 import tls from 'node:tls';
-import { parse as parseHtml } from 'node-html-parser';
 import { parse as parseHost } from 'tldts';
 import type { SiteMetadata } from '@search-it/contracts';
 import { REFERENCE_BRANDS } from '@search-it/shared';
 import { pinAddress, safeFetch, type SafeResponse } from './net-guard.js';
+import { readPage } from './page-facts.js';
 import { runCheck, type CheckResult } from './check.js';
 
 export interface TlsFacts { authorized: boolean; error?: string; issuer?: string; subject?: string; validFrom?: string; validTo?: string; daysLeft?: number; protocol?: string | null; organization?: string; names: number }
+/** Reads a certificate, including a bad one, so the report can say what is wrong with it. Nothing is sent and the result records whether it was trusted. */
 export async function inspectTls(host: string): Promise<TlsFacts> {
   const address = await pinAddress(host);
   return new Promise((resolve, reject) => {
@@ -34,9 +35,9 @@ export async function collectPage(host: string): Promise<PageFacts> {
 export function extractMetadata(r: Pick<SafeResponse, 'url' | 'status' | 'body' | 'headers'>): { metadata: SiteMetadata; passwordField: boolean } {
   const metadata: SiteMetadata = { finalUrl: r.url, httpStatus: r.status };
   if (!/html/i.test(String(r.headers['content-type'] ?? 'text/html'))) return { metadata, passwordField: false };
-  const root = parseHtml(r.body, { blockTextElements: { script: true, style: false } });
+  const page = readPage(r.body);
   const clean = (s?: string | null) => s?.replace(/\s+/g, ' ').trim().slice(0, 300) || undefined;
-  const meta = (k: string) => clean(root.querySelector(`meta[name="${k}"]`)?.getAttribute('content') ?? root.querySelector(`meta[property="${k}"]`)?.getAttribute('content'));
+  const meta = (k: string) => clean(page.meta.get(k));
   const orgs = new Set<string>();
   const walk = (n: any, depth = 0): void => {
     if (!n || typeof n !== 'object' || depth > 6) return;
@@ -44,16 +45,16 @@ export function extractMetadata(r: Pick<SafeResponse, 'url' | 'status' | 'body' 
     if (/Organization|Corporation|LocalBusiness|Store/.test(String(n['@type'] ?? '')) && typeof n.name === 'string') orgs.add(n.name.slice(0, 120));
     walk(n['@graph'], depth + 1); walk(n.publisher, depth + 1);
   };
-  for (const s of root.querySelectorAll('script[type="application/ld+json"]').slice(0, 10)) { try { walk(JSON.parse(s.textContent)); } catch { /* invalid JSON-LD is common */ } }
+  for (const s of page.jsonLd) { try { walk(JSON.parse(s)); } catch { /* invalid JSON-LD is common */ } }
   const set = <K extends keyof SiteMetadata>(k: K, v: SiteMetadata[K]) => { if (v !== undefined) metadata[k] = v; };
-  set('title', clean(root.querySelector('title')?.textContent)); set('description', meta('description') ?? meta('og:description')); set('siteName', meta('og:site_name')); set('language', clean(root.querySelector('html')?.getAttribute('lang')));
+  set('title', clean(page.title)); set('description', meta('description') ?? meta('og:description')); set('siteName', meta('og:site_name')); set('language', clean(page.language));
   if (orgs.size) metadata.organizationNames = [...orgs].slice(0, 5);
-  return { metadata, passwordField: !!root.querySelector('input[type="password"]') };
+  return { metadata, passwordField: page.passwordField };
 }
 export function claimedBrand(registrable: string, m: SiteMetadata): { name: string; domains: string[] } | null {
   const texts = [m.siteName, ...(m.organizationNames ?? [])].filter(Boolean).map((t) => t!.toLowerCase().trim());
   const title = (m.title ?? '').toLowerCase();
-  return REFERENCE_BRANDS.find((b) => { const n = b.name.toLowerCase(); return n.length > 3 && !b.domains.includes(registrable) && (texts.includes(n) || title === n || title.startsWith(n + ' ') && /log ?in|sign ?in|verify|account|secure/.test(title)); }) ?? null;
+  return REFERENCE_BRANDS.find((b) => { const n = b.name.toLowerCase(); return n.length > 3 && !b.domains.includes(registrable) && (texts.includes(n) || title === n || title.startsWith(n) && !/[\p{L}\p{N}]/u.test(title[n.length] ?? '') && /log ?in|sign ?in|verify|account|secure/.test(title)); }) ?? null;
 }
 const SITE = { name: 'Direct connection to the website' };
 export const webChecks = (host: string, registrable: string, p: PageFacts, finalDomain = registrable) => [

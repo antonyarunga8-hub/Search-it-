@@ -10,6 +10,7 @@ import { AddressField } from '@/components/address';
 import { Assistant } from '@/components/assistant';
 import { Forgot, Login, Register } from '@/components/auth';
 import { ReportView } from '@/components/report';
+import { Logo } from '@/components/logo';
 import { Shell } from '@/components/shell';
 import { Loading } from '@/components/ui';
 import { api } from './client';
@@ -55,7 +56,7 @@ function Report({ raw }: { raw: string }) {
 }
 /** Shows a system notification when new account messages arrive while the app is open. */
 function useNotices() { useEffect(() => { if (!isTauri()) return; let last = Date.now(); const t = setInterval(async () => { const l = await api<{ title: string; body: string; createdAt: string }[]>('/my/notifications').catch(() => []); const fresh = l.filter((x) => +new Date(x.createdAt) > last); if (!fresh.length) return; last = Date.now(); if ((await isPermissionGranted()) || (await requestPermission()) === 'granted') sendNotification({ title: fresh[0]!.title, body: fresh[0]!.body }); }, 120_000); return () => clearInterval(t); }, []); }
-function Bar() { return <header className="top"><div className="wrap"><a className="brand" href="/app"><img src="/icon.svg" alt="" width={32} height={32} />Search-it</a><nav aria-label="Main"><a href="/search">Search</a><a href="/directory">Directory</a><a href="/help">Help</a></nav><div className="row signin"><a className="btn sm" href="/app">My dashboard</a></div></div></header>; }
+function Bar() { return <header className="top"><div className="wrap"><a className="brand" href="/app"><Logo /></a><nav aria-label="Main"><a href="/search">Search</a><a href="/directory">Directory</a><a href="/help">Help</a></nav><div className="row signin"><a className="btn sm" href="/app">My dashboard</a></div></div></header>; }
 function App() {
   useNotices(); const path = usePathname().replace(/\/$/, '') || '/app', report = /^\/report\/([^/]+)$/.exec(path);
   const Page = PAGES[path] ?? (/^\/admin\/crm\/[^/]+$/.test(path) ? Contact : /^\/admin\/cms\/[^/]+$/.test(path) ? Content : null);

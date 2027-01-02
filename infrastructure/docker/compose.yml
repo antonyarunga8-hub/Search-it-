@@ -1,0 +1,50 @@
+# Single-server deployment: docker compose -f infrastructure/docker/compose.yml --env-file .env up -d --build
+# Needs POSTGRES_PASSWORD and SITE_ADDRESS in .env in addition to the values in .env.example.
+name: search-it
+x-app: &app
+  env_file: ../../.env
+  environment: &env
+    DATABASE_URL: postgresql://searchit:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/searchit
+    REDIS_URL: redis://redis:6379
+  restart: unless-stopped
+  depends_on:
+    migrate: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+services:
+  postgres:
+    image: postgres:18
+    environment: { POSTGRES_USER: searchit, POSTGRES_DB: searchit, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: ["postgres:/var/lib/postgresql"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U searchit"], interval: 5s, retries: 20 }
+    restart: unless-stopped
+  redis:
+    image: redis:8
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis:/data"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20 }
+    restart: unless-stopped
+  migrate:
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile, target: migrate }
+    environment: *env
+    depends_on: { postgres: { condition: service_healthy } }
+  api:
+    <<: *app
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile, target: api }
+    volumes: ["media:/data/media"]
+    environment: { <<: *env, STORAGE_LOCAL_DIR: /data/media, TRUST_PROXY: "2" }
+  worker:
+    <<: *app
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile, target: worker }
+  web:
+    build: { context: ../.., dockerfile: infrastructure/docker/Dockerfile, target: web }
+    environment: { API_INTERNAL_URL: "http://api:4000", APP_URL: "${APP_URL}" }
+    restart: unless-stopped
+    depends_on: [api]
+  caddy:
+    image: caddy:2
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:?set SITE_ADDRESS, for example search.example.com}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    restart: unless-stopped
+    depends_on: [web]
+volumes: { postgres: {}, redis: {}, media: {}, caddy: {} }

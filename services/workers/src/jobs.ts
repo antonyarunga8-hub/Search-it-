@@ -114,7 +114,7 @@ export async function probeIntegrations(db: PrismaClient) {
   ];
   const out: Record<string, boolean> = {};
   for (const [id, fn] of probes) {
-    const t = Date.now(); let ok = true, detail = '';
+    const t = Date.now(); let ok = true, detail: string;
     try { detail = await fn(); } catch { ok = false; detail = 'The service did not answer.'; }
     const row = { ok, detail, latencyMs: Date.now() - t, checkedAt: new Date() }; out[id] = ok;
     await db.integrationProbe.upsert({ where: { id }, create: { id, ...row }, update: row });

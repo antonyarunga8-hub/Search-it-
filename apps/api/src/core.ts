@@ -17,6 +17,8 @@ export class Core implements OnModuleDestroy {
   readonly key: Buffer;
   readonly auditKey: string;
   readonly appUrl = (process.env.APP_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+  /** Origins of the desktop and mobile apps, which sign in with a bearer token. */
+  readonly appOrigins = (process.env.CORS_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   /** Replaced in tests so they never call live services. */
   ai: AiProvider | null = createProvider();
   verify: typeof runAndRecord = runAndRecord;

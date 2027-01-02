@@ -1,9 +1,10 @@
 'use client';
 import { ChevronDown, Printer, RefreshCw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ApiClientError, RISK_LABELS, type Dimension, type EvidenceCheck, type VerificationReport } from '@search-it/contracts';
+import { ApiClientError, type Dimension, type EvidenceCheck, type VerificationReport } from '@search-it/contracts';
 import { riskTone } from '@search-it/ui';
 import { api, label, useApi, when } from '@/lib/api';
+import { Logo } from './logo';
 import { Action, Form, Modal, Note, Problem, Risk, Status, Tag } from './ui';
 
 const TITLES: Record<Dimension, [string, string]> = { reputation: ['Reputation', 'Do security services list this site?'], identity: ['Identity', 'Does the name or page imitate someone else?'], registration: ['Registration', 'When and through whom was the domain registered?'], technical: ['Technical', 'Does the site work, and is the connection protected?'] };
@@ -22,6 +23,7 @@ export function ReportView({ domain, initial, auto }: { domain: string; initial:
   useEffect(() => { if (auto && !started.current) { started.current = true; void run(false); } });
   const r = p?.report;
   return <div className="stack loose">
+    {r && <div className="printhead"><Logo /><p className="small">Checked {when(r.completedAt)}. {r.checks.filter((c) => c.succeeded).length} of {r.checks.length} checks got an answer.</p></div>}
     <header className="stack tight"><p className="muted small">Report for</p><h1 className="mono" style={{ letterSpacing: 0 }}>{r?.unicodeDomain ?? domain}</h1>{r && r.unicodeDomain !== r.domain && <p className="mono small">Technical form: {r.domain}</p>}{r && r.registrableDomain !== r.domain && <p className="small">Controlled by whoever holds <strong className="mono">{r.registrableDomain}</strong></p>}</header>
     {busy && <Note><div role="status" aria-live="polite"><strong>Checking {domain} now.</strong> We are asking DNS, the domain registry, the website itself and security services. This usually takes 5 to 30 seconds.</div></Note>}
     <Problem error={error} retry={() => run(false)} />

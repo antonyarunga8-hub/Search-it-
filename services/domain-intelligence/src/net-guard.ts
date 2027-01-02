@@ -56,7 +56,7 @@ export async function pinAddress(host: string, resolve: ResolveFn = resolveAddre
 
 export interface SafeRequest {
   method?: 'GET' | 'POST'; headers?: Record<string, string>; body?: string;
-  timeoutMs?: number; maxBytes?: number; maxRedirects?: number; ports?: number[]; resolve?: ResolveFn; allowInvalidCertificate?: boolean;
+  timeoutMs?: number; maxBytes?: number; maxRedirects?: number; ports?: number[]; resolve?: ResolveFn;
 }
 export interface Hop { url: string; status: number; location?: string }
 export interface SafeResponse { url: string; status: number; headers: http.IncomingHttpHeaders; body: string; truncated: boolean; hops: Hop[] }
@@ -93,7 +93,7 @@ async function single(url: URL, o: SafeRequest, deadline: number): Promise<Omit<
   if (left <= 0) throw new Error('The request timed out.');
   return new Promise((resolve, reject) => {
     const mod = url.protocol === 'https:' ? https : http;
-    const req = mod.request(url, { method: o.method ?? 'GET', agent: false, lookup, rejectUnauthorized: !o.allowInvalidCertificate, maxHeaderSize: 32_768,
+    const req = mod.request(url, { method: o.method ?? 'GET', agent: false, lookup, maxHeaderSize: 32_768,
       headers: { 'user-agent': USER_AGENT, accept: '*/*', 'accept-encoding': 'identity', ...o.headers, ...(o.body ? { 'content-length': String(Buffer.byteLength(o.body)) } : {}) } }, (res) => {
       const chunks: Buffer[] = []; let size = 0, done = false;
       const finish = (truncated: boolean) => { if (done) return; done = true; clearTimeout(timer); resolve({ status: res.statusCode ?? 0, headers: res.headers, body: Buffer.concat(chunks).subarray(0, max).toString('utf8'), truncated }); if (truncated) req.destroy(); };

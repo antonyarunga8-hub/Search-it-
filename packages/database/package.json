@@ -12,7 +12,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "migrate:dev": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
-    "seed": "node dist/seed.js"
+    "seed": "node --env-file-if-exists=../../.env dist/seed.js"
   },
   "dependencies": { "@prisma/adapter-pg": "7.10.1", "@prisma/client": "7.10.1", "@search-it/contracts": "workspace:*", "dotenv": "^17.0.0", "pg": "^8.16.0" },
   "devDependencies": { "prisma": "7.10.1", "@types/pg": "^8.15.0" }
