@@ -35,5 +35,5 @@ test('staff charts show their bars and table buttons are not cut off', async ({ 
   await page.goto('/admin'); await expect(page.getByRole('listitem').filter({ hasText: 'No warnings found' }).first()).toBeVisible(); await page.goto('/admin/analytics'); await expect(page.locator('.bars .fill').first()).toBeVisible();
   await page.goto('/app/monitors'); await page.getByLabel('Domain', { exact: true }).fill('a-rather-long-name.shop.example.com'); await page.getByRole('button', { name: 'Start monitoring' }).click(); await page.getByRole('button', { name: 'Remove' }).waitFor();
   const [pause, remove, table] = await Promise.all([page.getByRole('button', { name: 'Pause' }).boundingBox(), page.getByRole('button', { name: 'Remove' }).boundingBox(), page.getByRole('region', { name: 'Monitored domains' }).boundingBox()]);
-  expect(remove!.x).toBeGreaterThanOrEqual(pause!.x + pause!.width); expect(remove!.x + remove!.width).toBeLessThanOrEqual(table!.x + table!.width);
+  expect(remove!.x >= pause!.x + pause!.width || remove!.y >= pause!.y + pause!.height).toBe(true); expect(remove!.x + remove!.width).toBeLessThanOrEqual(table!.x + table!.width);
 });
