@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { confirmIdentity, db, signUp, signUpAdmin } from '../support/browser.ts';
 test('a visitor checks an address and reads the evidence', async ({ page }) => {
   await page.goto('/'); const f = page.getByRole('textbox').first(); await f.fill('https://paypal.com.account-check.net/login'); await expect(page.getByText('Look closely')).toBeVisible();
-  await f.fill('shop.example.com'); await f.press('Enter'); await expect(page).toHaveURL(/\/report\/shop\.example\.com/); await expect(page.getByText('No warnings found').first()).toBeVisible(); await expect(page.getByText('never proves that a website is safe').or(page.getByText(/not a guarantee|cannot prove|does not prove/i)).first()).toBeVisible();
+  await f.fill('shop.example.com'); await f.press('Enter'); await expect(page).toHaveURL(/^http:\/\/localhost:3000\/report\/shop\.example\.com(\?|$)/); await expect(page.getByText('No warnings found').first()).toBeVisible(); await expect(page.getByText('never proves that a website is safe').or(page.getByText(/not a guarantee|cannot prove|does not prove/i)).first()).toBeVisible();
   await page.locator('summary', { hasText: 'dns.records' }).first().click(); await expect(page.getByText('fixture').first()).toBeVisible(); await expect(page.getByRole('heading', { name: 'What we could not verify' })).toBeVisible();
 });
 test('a person signs up, monitors up to the plan limit and sees why a fourth is refused', async ({ page }) => {

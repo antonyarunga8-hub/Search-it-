@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Page } from '@playwright/test';
 import { totpAt, totpStep } from '@search-it/api/crypto';
@@ -9,8 +9,8 @@ const FILE = resolve(ROOT, '.local/operator.json');
 interface Operator { email: string; password: string; secret?: string; lastStep?: number }
 /** The local operator account used for captures. Its password is random and stays in .local, which is never committed. */
 export function operator(): Operator {
-  if (existsSync(FILE)) return JSON.parse(readFileSync(FILE, 'utf8')) as Operator;
-  const o = { email: 'operator@search-it.local', password: randomBytes(18).toString('base64url') }; mkdirSync(resolve(ROOT, '.local'), { recursive: true }); writeFileSync(FILE, JSON.stringify(o));
+  try { return JSON.parse(readFileSync(FILE, 'utf8')) as Operator; } catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
+  const o = { email: 'operator@search-it.local', password: randomBytes(18).toString('base64url') }; mkdirSync(resolve(ROOT, '.local'), { recursive: true }); writeFileSync(FILE, JSON.stringify(o), { flag: 'wx', mode: 0o600 });
   execFileSync(process.execPath, ['--env-file-if-exists=.env', 'apps/api/dist/create-admin.js'], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], env: { ...process.env, ADMIN_EMAIL: o.email, ADMIN_NAME: 'Operator', ADMIN_PASSWORD: o.password } });
   return o;
 }
