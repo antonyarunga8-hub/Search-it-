@@ -19,16 +19,21 @@ appId: com.searchit.app
 - launchApp: { stopApp: true }
 - extendedWaitUntil: { visible: "Check address", timeout: 60000 }
 - tapOn: "Account.*"
-- extendedWaitUntil: { visible: "Create an account instead", timeout: 30000 }
-- takeScreenshot: 04-sign-in
-- tapOn: { text: "Email", index: 1 }
-- inputText: "${EMAIL}"
-- hideKeyboard: { optional: true }
-- tapOn: { text: "Password", index: 1 }
-- inputText: "${PASSWORD}"
-- hideKeyboard: { optional: true }
-- tapOn: { text: "Sign in", index: 1 }
-- tapOn: { text: "Not Now", optional: true }
+- extendedWaitUntil: { visible: "Create an account instead|Sign out", timeout: 30000 }
+# An iPhone keeps the session when app data is cleared, so a second try can already be signed in.
+- runFlow:
+    when: { visible: "Create an account instead" }
+    commands:
+      - takeScreenshot: 04-sign-in
+      - tapOn: { text: "Email", index: 1 }
+      - inputText: "${EMAIL}"
+      - hideKeyboard: { optional: true }
+      - tapOn: { text: "Password", index: 1 }
+      - inputText: "${PASSWORD}"
+      - hideKeyboard: { optional: true }
+      - tapOn: { text: "Sign in", index: 1 }
+      - extendedWaitUntil: { visible: "Not Now", timeout: 12000, optional: true }
+      - tapOn: { text: "Not Now", optional: true }
 - extendedWaitUntil: { visible: "Sign out", timeout: 60000 }
 - takeScreenshot: 05-account
 - tapOn: "Monitoring.*"
