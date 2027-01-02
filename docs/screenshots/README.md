@@ -14,5 +14,6 @@ These are JPEG captures of the running application, taken by [`tests/capture/scr
 | [user](user) | Dashboard, monitoring, assistant, subscription and payment methods, account security |
 | [staff](staff) | Admin dashboard, CRM, CMS and editor, marketing calendar, analytics, billing, security centre, audit trail, integrations, reviews, accounts |
 | [mobile](mobile) | The website at phone size, and the mobile app's own screens drawn by a browser at phone size (not a photo of a device) |
+| [desktop](desktop) | The Windows app's dashboard and a live report, without the window frame |
 
-The desktop app uses the same screens as the web app. There is no separate capture of its window here.
+The desktop pictures come from a Windows build opened on a clean GitHub machine by [`tests/capture/desktop.ts`](../../tests/capture/desktop.ts). That build differs from a release only in having a local debugging port, which the script needs. [run.txt](desktop/run.txt) lists what it did. The macOS and Linux apps have been built but not opened.

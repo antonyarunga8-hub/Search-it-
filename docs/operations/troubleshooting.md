@@ -15,6 +15,7 @@
 | Checks are refused for a site you can open | The name resolves to a private address on your network |
 | The desktop or mobile app cannot connect | Set the API address when building it, and add its origin to `CORS_ORIGINS` |
 | `pnpm install` fails with EPERM on Windows | A running `next` or `node` process holds a file. Stop it and try again |
+| Expo fails with `EINVAL: invalid argument, readlink` on Windows | OneDrive has replaced files in the project with placeholders. Move the project to a folder OneDrive does not manage, then run `pnpm install` |
 | The Windows desktop build crashes in `rustc` | Not enough memory. Close other programs and set `CARGO_BUILD_JOBS=2` |
 
 API errors are logged by the API process. The worker writes one JSON line per job.

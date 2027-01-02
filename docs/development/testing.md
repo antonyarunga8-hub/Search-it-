@@ -26,7 +26,7 @@ Live checks are replaced by fixtures, so a test never contacts a real website. P
 | Workflow | Does |
 |---|---|
 | CI | Lint, types, secret scan, all three suites, dependency audit, the worker on Redis, the Docker stack, and a backup and restore drill |
-| Security | CodeQL and dependency review |
+| Security | CodeQL on every push. Dependency review on pull requests, which needs **Settings > Advanced Security > Dependency graph** switched on |
 | Desktop builds | Windows, macOS and Linux installers |
 | Mobile builds | Android APK and iOS simulator app |
 | Capture documentation | Starts an empty installation, takes the screenshots and video with live checks, then opens the built Windows app and signs in |
