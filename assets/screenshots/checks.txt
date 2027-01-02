@@ -1,0 +1,7 @@
+  checked wikipedia.org: NO_WARNINGS_FOUND
+  checked github.com: NO_WARNINGS_FOUND
+  checked safaricom.co.ke: NO_WARNINGS_FOUND
+  checked kra.go.ke: CAUTION
+  checked expired.badssl.com: CAUTION
+  checked malware.testcategory.com: HIGH_RISK
+  checked paypa1.com: CAUTION
