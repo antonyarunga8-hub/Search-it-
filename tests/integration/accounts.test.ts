@@ -26,6 +26,12 @@ describe('two-step verification', () => {
 describe('request forgery', () => {
   it('refuses a cookie request without the client header', async () => { const u = await h.user(); expect((await h.call('/auth/logout', { method: 'POST', cookie: u.cookie, headers: { 'x-search-it-client': null } })).status).toBe(403); });
   it('refuses another origin', async () => { const u = await h.user(); expect((await h.call('/auth/logout', { method: 'POST', cookie: u.cookie, headers: { origin: 'https://evil.example' } })).status).toBe(403); });
+  it('accepts the desktop app, but never together with a browser cookie', async () => {
+    const u = await h.user(), app = { origin: 'http://tauri.localhost' };
+    expect((await h.call('/auth/forgot', { method: 'POST', body: { email: 'nobody@example.test' }, headers: app })).status).toBeLessThan(300);
+    expect((await h.call('/auth/forgot', { method: 'POST', body: { email: 'nobody@example.test' }, headers: { origin: 'https://evil.example' } })).status).toBe(403);
+    expect((await h.call('/auth/logout', { method: 'POST', cookie: u.cookie, headers: app })).status).toBe(403);
+  });
   it('does not let other origins read answers', async () => { const r = await h.call('/plans', { headers: { origin: 'https://evil.example' } }); expect(r.headers.get('access-control-allow-origin')).not.toBe('https://evil.example'); expect(r.headers.get('access-control-allow-credentials')).toBeNull(); });
 });
 describe('permissions', () => {

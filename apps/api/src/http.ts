@@ -48,10 +48,11 @@ export class AppGuard implements CanActivate {
 
     const header = req.headers.authorization, bearer = header?.startsWith('Bearer ') ? header.slice(7) : null;
     const cookie = bearer ? null : readCookie(req, COOKIE);
+    // The desktop and mobile apps have their own origins. They never use the cookie, so a listed origin is fine without one.
     // Custom headers cannot be sent cross-origin without a CORS preflight, which only trusted origins pass.
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !bearer && !meta('noCsrf')) {
       const origin = req.headers.origin;
-      if (!req.headers['x-search-it-client'] || (origin && origin !== this.core.appUrl)) { await this.core.security('CSRF_BLOCKED', 'MEDIUM', `Blocked a cross-site ${req.method} request.`, { ip: req.ip }); throw new AppError(403, 'CSRF', 'This request did not come from the Search-it app.'); }
+      if (!req.headers['x-search-it-client'] || (origin && origin !== this.core.appUrl && (cookie || !this.core.appOrigins.includes(origin)))) { await this.core.security('CSRF_BLOCKED', 'MEDIUM', `Blocked a cross-site ${req.method} request.`, { ip: req.ip }); throw new AppError(403, 'CSRF', 'This request did not come from the Search-it app.'); }
     }
     const token = bearer ?? cookie;
     if (token) req.auth = (token.startsWith('sik_') ? await this.apiKey(token, !!meta('apiKey')) : await this.session(token)) ?? undefined;
