@@ -28,8 +28,9 @@ describe('request forgery', () => {
   it('refuses another origin', async () => { const u = await h.user(); expect((await h.call('/auth/logout', { method: 'POST', cookie: u.cookie, headers: { origin: 'https://evil.example' } })).status).toBe(403); });
   it('accepts the desktop app, but never together with a browser cookie', async () => {
     const u = await h.user(), app = { origin: 'http://tauri.localhost' };
-    expect((await h.call('/auth/forgot', { method: 'POST', body: { email: 'nobody@example.test' }, headers: app })).status).toBeLessThan(300);
-    expect((await h.call('/auth/forgot', { method: 'POST', body: { email: 'nobody@example.test' }, headers: { origin: 'https://evil.example' } })).status).toBe(403);
+    const body = { email: u.email, password: PASSWORD, client: 'native' }, r = await h.call('/auth/login', { body, headers: app });
+    expect(r.data.token).toBeTruthy(); expect(r.cookie).toBe('');
+    expect((await h.call('/auth/login', { body, headers: { origin: 'https://evil.example' } })).status).toBe(403);
     expect((await h.call('/auth/logout', { method: 'POST', cookie: u.cookie, headers: app })).status).toBe(403);
   });
   it('does not let other origins read answers', async () => { const r = await h.call('/plans', { headers: { origin: 'https://evil.example' } }); expect(r.headers.get('access-control-allow-origin')).not.toBe('https://evil.example'); expect(r.headers.get('access-control-allow-credentials')).toBeNull(); });
