@@ -14,7 +14,7 @@ Plans have no price until you set one: **Billing > Plans > Monthly price**, then
 
 `PAYMENTS_MODE` applies to all of them. Stripe stays **Not configured** while its key does not match the mode, and events from the other mode are ignored.
 
-No provider has been tested with a real merchant account in this project. Automated tests use recorded answers. Complete a full sandbox payment, renewal and refund with each provider before taking money.
+No provider has been tested with a real merchant account in this project. Automated tests use stand-in replies written from the provider documentation. Complete a full sandbox payment, renewal and refund with each provider before taking money.
 
 ## Daily work
 

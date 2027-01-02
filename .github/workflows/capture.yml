@@ -40,10 +40,10 @@ jobs:
           (cd apps/mobile && pnpm exec expo export --platform web --output-dir "$RUNNER_TEMP/mobile" && (python3 -m http.server 8081 -d "$RUNNER_TEMP/mobile" > /dev/null 2>&1 &))
           for i in $(seq 60); do curl -fsS http://localhost:3000/api/health && break; sleep 1; done
       - name: Take screenshots
-        run: set -o pipefail; pnpm --filter @search-it/tests run capture:screenshots 2>&1 | tee shots.log || { echo "::error::$(tail -c 1500 shots.log | tr '\n' ' ')"; exit 1; }
+        run: set -o pipefail; pnpm --filter @search-it/tests run capture:screenshots 2>&1 | tee shots.log || { echo "::error::$(tail -c 900 shots.log | tr '\n' ' ')"; exit 1; }
         shell: bash
       - name: Record the walkthrough
-        run: set -o pipefail; pnpm --filter @search-it/tests run capture:video 2>&1 | tee video.log || { echo "::error::$(tail -c 1500 video.log | tr '\n' ' ')"; exit 1; }
+        run: set -o pipefail; pnpm --filter @search-it/tests run capture:video 2>&1 | tee video.log || { echo "::error::$(tail -c 900 video.log | tr '\n' ' ')"; exit 1; }
         shell: bash
       - name: Commit the results
         run: |

@@ -66,7 +66,7 @@ jobs:
           cp .env.example .env
           sed -i "s|^ENCRYPTION_KEY=.*|ENCRYPTION_KEY=$(key)|; s|^AUDIT_KEY=.*|AUDIT_KEY=$(key)|; s|^APP_URL=.*|APP_URL=http://localhost|" .env
           printf 'POSTGRES_PASSWORD=%s\nSITE_ADDRESS=:80\n' "$(openssl rand -hex 16)" >> .env
-          docker compose -f infrastructure/docker/compose.yml --env-file .env up -d --build
+          docker compose -f infrastructure/docker/compose.yml --env-file .env up -d --build > up.log 2>&1 || { tail -n 80 up.log; echo "::error::$(tail -c 900 up.log | tr '\n' ' ')"; exit 1; }
       - name: The stack answers
         run: |
           for i in $(seq 60); do curl -fsS http://localhost/api/health && break; sleep 2; done
