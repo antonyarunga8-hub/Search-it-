@@ -52,7 +52,7 @@ Not tested: real devices, screen readers, heavy load, or any live provider accou
 | An unused option could turn off certificate validation | Removed |
 | Two CodeQL alerts, one critical and one high | Open. They describe intended behaviour, explained in the [threat model](security/threat-model.md). The owner should review and dismiss them |
 | Two moderate advisories in `minimatch` | Open. Used only by Expo's build tools |
-| Dependency review on pull requests | The dependency graph it needs was switched on after this report's commit |
+| Dependency review on pull requests | Passes on pull request 9 |
 
 There has been no independent penetration test.
 
@@ -65,7 +65,7 @@ There has been no independent penetration test.
 | Linux | Yes, unsigned | Yes: signed in, checked a domain |
 | macOS | Yes, unsigned | Opened only |
 | Android (APK) | Yes, unsigned for stores | Yes, on an emulator: signed in, checked a domain, started monitoring |
-| iOS | Simulator build only | IOSROW |
+| iOS | Simulator build only | Yes, in a simulator: signed in, checked a domain, started monitoring |
 
 ## 7. Integration readiness
 

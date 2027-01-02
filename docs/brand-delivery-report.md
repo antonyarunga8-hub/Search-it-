@@ -54,7 +54,18 @@ The description does not call the product "AI-powered". AI is built but not conn
 
 ## 6. Checks
 
-CHECKS
+| Check | Result |
+|---|---|
+| Lint and types | Pass |
+| Unit, component and integration tests | 205 pass |
+| Browser tests, with accessibility rules | 15 pass |
+| Brand files exist in the right size and are served | Pass, part of the tests above |
+| Secret scan | Nothing found |
+| Links and pictures in the documents | No broken ones |
+| Container, desktop and phone builds on GitHub | Pass on `fd8d121`. Later commits change only the capture script, pictures and documents |
+| CodeQL code scanning | **Fails.** It reports one critical alert: the server fetches an address a visitor typed. That is what Search-it does, and the fetch is limited to public addresses. The owner decides whether to dismiss it |
+
+The iPhone run found a real fault. Sign-in failed with a technical message when the app could not use the Keychain, which happened in unsigned simulator builds. The builds are now signed locally, and the app explains the failure in plain words.
 
 ## 7. Platforms
 
@@ -65,7 +76,7 @@ CHECKS
 | Linux | Built app: signed in, live check |
 | macOS | Built app: opened, sign-in screen shown. Nobody signed in |
 | Android | Built app on an emulator: signed in, live check, monitoring, alerts, assistant |
-| iPhone | IPHONE |
+| iPhone | Built app in a simulator: signed in, live check, monitoring, alerts, assistant |
 
 No physical phone was used, and no screen reader.
 

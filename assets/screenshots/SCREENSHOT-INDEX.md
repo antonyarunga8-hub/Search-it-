@@ -2,7 +2,7 @@
 
 <!-- Written by tests/capture/index.ts. Change tests/capture/library.ts instead. -->
 
-79 JPEG pictures of the running application. None is a mockup.
+87 JPEG pictures of the running application. None is a mockup.
 
 - The installations were new and empty, so many staff pages show no records. Nothing was invented to fill them.
 - The accounts ending in `search-it.local` were made by the capture scripts. They belong to no one.
@@ -174,4 +174,17 @@ To take them again, see [testing](../../docs/development/testing.md#screenshots-
 
 ## iPhone
 
-No picture exists yet. Nothing is shown in its place.
+- Platform: iPhone simulator
+- Environment: Release build on a GitHub Mac
+- Production-ready: No: simulator build
+
+| File | Feature | Shows | Captured |
+|---|---|---|---|
+| [01-check.jpg](mobile/ios/01-check.jpg) | iPhone app | Home screen of the app | 2027-01-02 |
+| [02-address.jpg](mobile/ios/02-address.jpg) | iPhone app | The part of an address that controls the page is marked | 2027-01-02 |
+| [03-report.jpg](mobile/ios/03-report.jpg) | iPhone app | A live report | 2027-01-02 |
+| [04-sign-in.jpg](mobile/ios/04-sign-in.jpg) | iPhone app | Sign in | 2027-01-02 |
+| [05-account.jpg](mobile/ios/05-account.jpg) | iPhone app | Account and plan | 2027-01-02 |
+| [06-monitoring.jpg](mobile/ios/06-monitoring.jpg) | iPhone app | A monitored domain | 2027-01-02 |
+| [07-alerts.jpg](mobile/ios/07-alerts.jpg) | iPhone app | Alerts. None had happened yet | 2027-01-02 |
+| [08-assistant.jpg](mobile/ios/08-assistant.jpg) | iPhone app | AI is not connected, so help pages are shown | 2027-01-02 |

@@ -19,6 +19,6 @@ First version.
 
 - No payment, email, AI or commercial reputation provider has been connected or tested against a live account.
 - Payoneer payments and publishing to social networks are not available.
-- The Windows, Linux and Android apps have signed in and checked a domain in automated runs. The macOS app has only been opened, and the iPhone app has run only in a simulator. Nobody has used any of them on a physical phone or Mac.
+- The Windows, Linux, Android and iPhone apps have signed in and checked a domain in automated runs, the phones in an emulator and a simulator. The macOS app has only been opened. Nobody has used any of them on a physical phone or Mac.
 - The apps are unsigned and are not in any app store.
 - Nobody independent has tested the security of this version.
