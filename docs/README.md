@@ -8,4 +8,4 @@
 | Architecture | [Overview and diagrams](architecture/overview.md), [Verification methodology](architecture/verification-methodology.md) |
 | Security | [Security architecture](security/architecture.md), [Threat model](security/threat-model.md), [Incident response](security/incident-response.md) |
 | Operations | [Deployment](operations/deployment.md), [Backup and recovery](operations/backup-and-recovery.md), [Troubleshooting](operations/troubleshooting.md) |
-| Evidence | [Screenshots](screenshots/README.md), [Walkthrough video](video/README.md) |
+| Evidence | [Screenshots](screenshots/README.md), [Walkthrough video](video/README.md), [Engineering report](engineering-report.md) |

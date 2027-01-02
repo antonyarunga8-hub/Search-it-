@@ -6,7 +6,7 @@ Search-it checks a domain against live sources and shows the evidence: registrat
 
 ![A verification report](docs/screenshots/public/03-verification-report.jpg)
 
-[Walkthrough video](docs/video/search-it-walkthrough.webm) · [Screenshots](docs/screenshots/README.md) · [Documentation](docs/README.md) · [Release notes](CHANGELOG.md)
+[Walkthrough video](docs/video/search-it-walkthrough.webm) · [Screenshots](docs/screenshots/README.md) · [Documentation](docs/README.md) · [Release notes](CHANGELOG.md) · [Engineering report](docs/engineering-report.md)
 
 ## What it does
 
