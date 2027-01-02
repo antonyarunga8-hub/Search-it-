@@ -1,0 +1,20 @@
+0:00 Search-it: see who is really behind a web address
+0:14 A live check: DNS, registration, certificate, page and reputation
+0:28 A public test domain that security sources list on purpose
+0:36 Create an account
+0:42 The user dashboard
+0:46 Monitoring repeats the check and raises alerts
+0:54 The assistant. AI is not connected here, so it searches the help pages and says so
+1:01 Plans and payment methods. No provider is connected on this installation
+1:09 Account security and personal data
+1:17 Staff area: operations overview
+1:24 CRM: contacts come only from real sign-ups, requests or approved imports
+1:29 Content: drafts need review and approval
+1:38 Marketing: a researched six-month calendar awaiting approval
+1:48 Analytics from this installation
+1:56 Billing operations, providers and webhooks
+2:04 Security centre
+2:10 Audit log
+2:18 Integrations show their true state
+2:27 The same site on a phone. Desktop and mobile apps use the same API
+2:37 No report can prove that a website is safe. Search-it shows the evidence
