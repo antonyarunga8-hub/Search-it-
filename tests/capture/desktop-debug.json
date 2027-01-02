@@ -1,0 +1,1 @@
+{ "app": { "windows": [{ "title": "Search-it", "width": 1240, "height": 820, "minWidth": 380, "minHeight": 560, "additionalBrowserArgs": "--remote-debugging-port=9333" }] } }

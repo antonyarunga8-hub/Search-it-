@@ -70,7 +70,8 @@ jobs:
         with: { node-version: 24, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm --filter @search-it/desktop tauri build --no-bundle
+      # The same app plus a local debugging port, which the test needs. Released builds never have it.
+      - run: pnpm --filter @search-it/desktop tauri build --no-bundle --config ../../tests/capture/desktop-debug.json
       - run: pnpm --filter @search-it/tests exec playwright install chromium
       - name: Start PostgreSQL
         shell: pwsh
