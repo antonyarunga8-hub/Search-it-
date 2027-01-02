@@ -1,6 +1,6 @@
 # Engineering report, version 0.1.0
 
-2 January 2027. Results are for commit `d58b059`, unless stated. Later commits change documentation and captures only.
+2 January 2027. Results are for commit `d58b059`, unless stated. The brand work that followed has its own [report](brand-delivery-report.md).
 
 **The platform is built and tested, but it is not live.** Nothing has been deployed, and no payment, email or AI provider has been connected.
 
@@ -62,9 +62,10 @@ There has been no independent penetration test.
 |---|---|---|
 | Web | Yes | Yes, in Chromium |
 | Windows | Yes, unsigned | Yes: signed in, checked a domain, restarted, signed out |
-| macOS, Linux | Yes, unsigned | No |
-| Android (APK) | Yes, unsigned for stores | No. Its screens were drawn in a browser |
-| iOS | Simulator build only | No |
+| Linux | Yes, unsigned | Yes: signed in, checked a domain |
+| macOS | Yes, unsigned | Opened only |
+| Android (APK) | Yes, unsigned for stores | Yes, on an emulator: signed in, checked a domain, started monitoring |
+| iOS | Simulator build only | IOSROW |
 
 ## 7. Integration readiness
 
