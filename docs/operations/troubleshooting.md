@@ -4,7 +4,7 @@
 |---|---|
 | The API stops with "ENCRYPTION_KEY must be 32 bytes" | Generate the key as shown in [installation](../development/installation.md) |
 | Pages load but every action fails | The web server cannot reach the API. Check `API_INTERNAL_URL`. The rewrite address is fixed at build time |
-| "Request refused" when saving | The request came from an address other than `APP_URL`. Open the site at exactly that address |
+| "This request did not come from the Search-it app" | The request came from an address other than `APP_URL`. Open the site at exactly that address |
 | Sign-in works but you are signed out at once | `APP_URL` is `https:` and the page was opened over plain HTTP, so the browser dropped the secure cookie |
 | Everyone shares one rate limit | `TRUST_PROXY` is too low, so all visitors seem to have the proxy's address |
 | The staff area asks for two-step verification | Turn it on in **Settings**. If it is already on, sign out and sign in with a code |

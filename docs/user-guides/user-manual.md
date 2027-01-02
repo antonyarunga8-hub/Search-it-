@@ -21,7 +21,7 @@ No report can prove that a site is safe. Open any check to see its source, its t
 
 - **My checks** keeps your results.
 - **Monitoring** repeats a check every 6 hours, 12 hours, day or week. **Alerts** tells you what changed.
-- **My domains** proves that you control a domain. Add the TXT record it shows at your DNS provider, then choose **Check now**. You can then ask to be listed in the directory; our reviewers decide.
+- **My domains** proves that you control a domain. Add the TXT record it shows at your DNS provider, then choose **Look for the record**. You can then ask to be listed in the directory; our reviewers decide.
 - **Report this site** on a report sends a warning to our reviewers. It counts as evidence only after they confirm it.
 
 ## Assistant
